@@ -320,6 +320,10 @@
   .foot a { text-decoration: none; color: var(--muted-dark); }
   .foot a:hover { color: var(--cream); }
 
+  .option-switch { display: flex; justify-content: center; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line-dark); }
+  .option-switch a { font-size: 13px; color: var(--grey-text); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+  .option-switch a:hover { color: var(--cream); text-decoration: underline; }
+
   .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
   .reveal.in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
@@ -753,6 +757,8 @@
     </nav>
     <div class="social" data-social></div>
   </div>
+  <!-- Design option switch: for presenting both options to Gavin -->
+  <div class="wrap option-switch"><a href="light/">View design option B (light) &rarr;</a></div>
 </footer>
 
 <script>

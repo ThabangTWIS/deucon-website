@@ -8,3 +8,7 @@ desktop.ini
 # Dependencies and local tooling
 node_modules/
 .claude/
+
+# Design review output (screenshots, reports)
+.taste-skill/
+light/.taste-skill/
