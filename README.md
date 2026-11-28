@@ -9,7 +9,7 @@ Plain HTML, CSS and a little JavaScript. There is no build step, no database and
 | Path | What it is |
 |---|---|
 | `index.html` | The homepage |
-| `insights/` | Blog index, articles and the shared `insights.css` |
+| `insights/` | Blog index, articles and the shared `insights.css`. Hidden for now: unlinked from the site and marked noindex (see the comment above the Insights section in `index.html` to bring it back) |
 | `projects/template/` | Project one-pager template (not linked, hidden from search engines) |
 | `privacy/` | Privacy notice (POPIA), including cookies and the visit counter |
 | `terms/` | Terms of use (draft for Gavin to review; company name, registration number and address still to add) |

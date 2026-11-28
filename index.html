@@ -49,7 +49,7 @@
     --bg-3: #232323;
     --red: #671204;          /* brand red: fills, buttons, logo */
     --red-hover: #821a08;
-    --red-tint: #e2735c;     /* small accent text and icons on dark only */
+    --red-tint: #c22d1d;     /* brand oxblood, lifted so small text and lines read on dark; was orange #e2735c. Small accent text and icons on dark only */
     --grey: #6e6e6e;         /* brand grey: borders, dividers */
     --grey-text: #949494;    /* brand grey lightened for small text on dark */
     --cream: #efe7d8;        /* headings on dark */
@@ -154,7 +154,7 @@
     display: grid; grid-template-columns: 48px 1fr; gap: 16px; align-items: start;
     background: var(--bg-2); border: 1px solid var(--line-dark); border-radius: var(--radius); padding: 22px;
   }
-  .value .ic { width: 48px; height: 48px; border-radius: 10px; background: rgba(103,18,4,.35); border: 1px solid rgba(226,115,92,.25); display: grid; place-items: center; }
+  .value .ic { width: 48px; height: 48px; border-radius: 10px; background: rgba(103,18,4,.35); border: 1px solid rgba(194,45,29,.25); display: grid; place-items: center; }
   .value .ic svg { width: 24px; height: 24px; stroke: var(--red-tint); }
   .value h3 { font-size: 17px; margin-bottom: 4px; }
   .value p { font-size: 15px; color: var(--muted-dark); }
@@ -164,7 +164,7 @@
               with the info panel on the right (bottom of the screen on tablets).
      Phone:   tiles fade in, then light up while on screen; the full list of services follows. */
   #services .wrap { max-width: 1320px; }
-  .flow { --wire: #3a3a3a; --wire-on: #e2735c; --gap: 24px; }
+  .flow { --wire: #3a3a3a; --wire-on: #c22d1d; --gap: 24px; }
   .flow .section-head { max-width: 720px; margin-bottom: 0; }
   .flow > .intro { max-width: 720px; font-size: 18px; color: var(--muted-dark); margin: 0 0 40px; }
   /* Phone: the site header and the Services title stay pinned while the tiles swap */
@@ -198,18 +198,18 @@
   .flow .stub { justify-self: center; width: 3px; height: 100%; }
   .flow .gap-label { font-family: var(--head); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--grey-text); text-align: center; line-height: 1.35; padding: 0 4px; }
   /* Lit path, with a pulse of current running along it */
-  .flow .seg.on, .flow .bus.on { background: var(--wire-on) linear-gradient(90deg, transparent 0 40%, rgba(255,236,214,.95) 50%, transparent 60% 100%) no-repeat; background-size: 60px 100%; box-shadow: 0 0 10px rgba(226,115,92,.6); animation: pulse-x 1.1s linear infinite; }
-  .flow .drop.on, .flow .stub.on { background: var(--wire-on) linear-gradient(180deg, transparent 0 40%, rgba(255,236,214,.95) 50%, transparent 60% 100%) no-repeat; background-size: 100% 26px; box-shadow: 0 0 10px rgba(226,115,92,.6); animation: pulse-y .9s linear infinite; }
+  .flow .seg.on, .flow .bus.on { background: var(--wire-on) linear-gradient(90deg, transparent 0 40%, rgba(255,236,214,.95) 50%, transparent 60% 100%) no-repeat; background-size: 60px 100%; box-shadow: 0 0 10px rgba(194,45,29,.6); animation: pulse-x 1.1s linear infinite; }
+  .flow .drop.on, .flow .stub.on { background: var(--wire-on) linear-gradient(180deg, transparent 0 40%, rgba(255,236,214,.95) 50%, transparent 60% 100%) no-repeat; background-size: 100% 26px; box-shadow: 0 0 10px rgba(194,45,29,.6); animation: pulse-y .9s linear infinite; }
   @keyframes pulse-x { from { background-position: -60px 0; } to { background-position: calc(100% + 60px) 0; } }
   @keyframes pulse-y { from { background-position: 0 -26px; } to { background-position: 0 calc(100% + 26px); } }
   /* Zone tiles */
   .flow .zone { appearance: none; border: 1px solid var(--line-dark); background: var(--bg-2); border-radius: 12px; padding: 10px 8px; color: inherit; font: inherit; text-align: center; cursor: pointer; transition: border-color .3s ease, transform .3s ease, background .3s ease, box-shadow .3s ease, opacity .5s ease; }
   .flow .zone svg { display: block; width: 100%; height: auto; filter: grayscale(1) brightness(.62) contrast(.95); transition: filter .5s ease; overflow: visible; }
   .flow .zone .label { display: block; margin-top: 6px; font-family: var(--head); font-size: 12px; font-weight: 600; color: var(--grey-text); line-height: 1.25; transition: color .3s ease; }
-  .flow .zone:hover, .flow .zone:focus-visible, .flow .zone.active { border-color: rgba(226,115,92,.55); background: var(--bg-3); transform: translateY(-3px); box-shadow: 0 14px 34px -18px rgba(0,0,0,.9); }
+  .flow .zone:hover, .flow .zone:focus-visible, .flow .zone.active { border-color: rgba(194,45,29,.55); background: var(--bg-3); transform: translateY(-3px); box-shadow: 0 14px 34px -18px rgba(0,0,0,.9); }
   .flow .zone:is(:hover, :focus-visible, .active, .live) svg { filter: none; }
   .flow .zone:is(:hover, :focus-visible, .active, .live) .label { color: var(--cream); }
-  .flow .zone.live { border-color: rgba(226,115,92,.4); background: var(--bg-3); }
+  .flow .zone.live { border-color: rgba(194,45,29,.4); background: var(--bg-3); }
   .flow .zone:focus-visible { outline: 2px solid var(--red-tint); outline-offset: 3px; }
   .flow .band { margin-top: 34px; border: 1px dashed rgba(239,231,216,.18); border-radius: 14px; padding: 12px 14px 14px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px 12px; }
   .flow .band-title { grid-column: 1 / -1; font-family: var(--head); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--grey-text); }
@@ -248,7 +248,7 @@
   @keyframes sway   { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(2px); } }
   @keyframes flash  { 0%, 60% { opacity: 1; } 70% { opacity: .15; } 80% { opacity: 1; } 90% { opacity: .2; } }
   @keyframes spin   { to { transform: rotate(360deg); } }
-  @keyframes glow   { 0%, 100% { filter: none; } 50% { filter: drop-shadow(0 0 4px #ffb08f) brightness(1.4); } }
+  @keyframes glow   { 0%, 100% { filter: none; } 50% { filter: drop-shadow(0 0 4px #e0533f) brightness(1.4); } }
   @keyframes flow   { to { stroke-dashoffset: -28; } }
   @keyframes shake  { 0% { transform: translate(0,0); } 25% { transform: translate(.6px,-.4px); } 50% { transform: translate(-.5px,.3px); } 75% { transform: translate(.4px,.5px); } }
   @keyframes puff   { 0% { transform: translate(0,0) scale(.6); opacity: .9; } 100% { transform: translate(8px,-18px) scale(1.4); opacity: 0; } }
@@ -343,7 +343,7 @@
   .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; position: relative; }
   .step { padding: 0 24px 0 0; position: relative; }
   .step .dot {
-    width: 46px; height: 46px; border-radius: 50%; background: var(--red); color: var(--cream); border: 1px solid rgba(226,115,92,.5);
+    width: 46px; height: 46px; border-radius: 50%; background: var(--red); color: var(--cream); border: 1px solid rgba(194,45,29,.5);
     font-family: var(--head); font-weight: 700; display: grid; place-items: center; position: relative; z-index: 1;
   }
   .step::before { content: ""; position: absolute; top: 23px; left: 46px; right: 0; height: 1px; background: repeating-linear-gradient(90deg, var(--grey) 0 6px, transparent 6px 12px); }
@@ -351,15 +351,17 @@
   .step h3 { font-size: 18px; margin: 22px 0 8px; }
   .step p { font-size: 15px; color: var(--muted-dark); }
 
-  .principles { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 56px; }
+  .principles { display: grid; grid-template-columns: 1fr; max-width: 620px; gap: 20px; margin-top: 56px; }
   .principle { background: var(--bg-3); border: 1px solid var(--line-dark); border-left: 3px solid var(--red-tint); border-radius: 10px; padding: 24px 26px; }
   .principle h3 { font-size: 18px; margin-bottom: 8px; }
   .principle p { font-size: 16px; color: var(--muted-dark); }
 
   /* Projects */
+  .humankind { padding: 88px 0; border-bottom: 1px solid var(--line-dark); }
+  .humankind h2 { margin: 0; }
   .projects-cta { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
-  .soon { display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; border: 1px dashed rgba(226,115,92,.5); border-radius: 4px; font-family: var(--head); font-size: 13px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--red-tint); }
-  .soon::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--red-tint); box-shadow: 0 0 0 4px rgba(226,115,92,.18); }
+  .soon { display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; border: 1px dashed rgba(194,45,29,.5); border-radius: 4px; font-family: var(--head); font-size: 13px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--red-tint); }
+  .soon::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--red-tint); box-shadow: 0 0 0 4px rgba(194,45,29,.18); }
 
   /* Director */
   .director { display: grid; grid-template-columns: 340px 1fr; gap: 56px; align-items: start; }
@@ -396,7 +398,7 @@
     border-radius: var(--radius); overflow: hidden; text-decoration: none; color: inherit;
     transition: border-color .2s ease, transform .2s ease;
   }
-  .insight-card:hover { border-color: rgba(226,115,92,.45); transform: translateY(-2px); }
+  .insight-card:hover { border-color: rgba(194,45,29,.45); transform: translateY(-2px); }
   .insight-card img { width: 100%; height: 100%; object-fit: cover; min-height: 170px; }
   .insight-card .body { padding: 20px 22px; display: flex; flex-direction: column; gap: 8px; }
   .insight-card .cat { font-family: var(--head); font-size: 10px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--red-tint); }
@@ -515,7 +517,6 @@
       <li><a href="#sectors">Sectors</a></li>
       <li><a href="#approach">Approach</a></li>
       <li><a href="#team">Leadership</a></li>
-      <li><a href="insights/">Insights</a></li>
     </ul>
     <a href="#contact" class="btn btn-primary">Request a proposal</a>
     <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" id="menuBtn">
@@ -536,8 +537,8 @@
         <path d="M200 0v150M200 250v150M0 200h150M250 200h150" opacity=".5"/>
         <path d="M200 52v10M200 338v10M52 200h10M338 200h10" stroke-width="2" opacity=".7"/>
       </g>
-      <circle cx="200" cy="200" r="5" fill="#e2735c" opacity=".8"/>
-      <path d="M165 235 235 165" stroke="#e2735c" stroke-width="3" opacity=".55"/>
+      <circle cx="200" cy="200" r="5" fill="#c22d1d" opacity=".8"/>
+      <path d="M165 235 235 165" stroke="#c22d1d" stroke-width="3" opacity=".55"/>
     </svg>
     <div class="wrap hero-inner">
       <div>
@@ -567,10 +568,10 @@
             <rect x="218" y="132" width="44" height="36" rx="6"/>
             <path d="M80 168v24M160 168v24M240 168v24"/>
           </g>
-          <g stroke="#e2735c" stroke-width="2.4">
+          <g stroke="#c22d1d" stroke-width="2.4">
             <path d="M60 84h200" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="24" to="0" dur="1.2s" repeatCount="indefinite"/></path>
           </g>
-          <g fill="#e2735c">
+          <g fill="#c22d1d">
             <circle cx="80" cy="200" r="7"/>
             <circle cx="160" cy="200" r="7"/>
             <circle cx="240" cy="200" r="7"/>
@@ -643,7 +644,7 @@
             <button class="zone" data-zone="utility" data-step="1"><svg viewBox="0 0 160 110" aria-hidden="true">
               <rect x="0" y="96" width="160" height="14" fill="#5f8a4e"/>
               <g stroke="#b9c2c9" stroke-width="2.4" fill="none"><path d="M80 12 62 96M80 12 98 96M70 54h20M66 74h28M64 86l30-12M96 86 66 74M68 66l26-12M92 66 70 54"/><path d="M48 28h64M54 42h52"/></g>
-              <g fill="#e2735c" class="glow"><circle cx="50" cy="31" r="2.6"/><circle cx="110" cy="31" r="2.6"/><circle cx="56" cy="45" r="2.6"/><circle cx="104" cy="45" r="2.6"/></g>
+              <g fill="#c22d1d" class="glow"><circle cx="50" cy="31" r="2.6"/><circle cx="110" cy="31" r="2.6"/><circle cx="56" cy="45" r="2.6"/><circle cx="104" cy="45" r="2.6"/></g>
               <g stroke="#8fa3b1" stroke-width="1.2" fill="none" class="sway"><path d="M0 40q25 8 50-9M110 31q25 -8 50 4M0 52q28 6 56-7M104 45q28 -6 56 5"/></g>
               <path class="flash" d="M131 64l-8 13h7l-3 11 10-15h-7l3-9z" fill="#f2b544"/>
             </svg><span class="label">Utility supply</span><span class="seg" data-seg="1"></span></button>
@@ -653,13 +654,13 @@
               <g stroke="#9a6b3f" stroke-width="5" stroke-linecap="round"><path d="M34 24v72M112 24v72"/></g>
               <g stroke="#9a6b3f" stroke-width="3.5" stroke-linecap="round"><path d="M20 28h28M98 28h28"/></g>
               <g stroke="#cfd6db" stroke-width="1.4" fill="none" class="sway"><path d="M0 34q11 6 22-4M24 30q50 22 88 0M46 30q33 18 66 0M126 30q17 8 34 2"/></g>
-              <g fill="#e2735c" class="glow"><rect x="21" y="23" width="3" height="6"/><rect x="45" y="23" width="3" height="6"/><rect x="99" y="23" width="3" height="6"/><rect x="123" y="23" width="3" height="6"/></g>
+              <g fill="#c22d1d" class="glow"><rect x="21" y="23" width="3" height="6"/><rect x="45" y="23" width="3" height="6"/><rect x="99" y="23" width="3" height="6"/><rect x="123" y="23" width="3" height="6"/></g>
             </svg><span class="label">Overhead lines</span><span class="seg" data-seg="2"></span></button>
             <button class="zone" data-zone="substation" data-step="3"><svg viewBox="0 0 160 110" aria-hidden="true">
               <rect x="0" y="96" width="160" height="14" fill="#7d7468"/>
               <rect x="10" y="40" width="140" height="56" fill="none" stroke="#8a8f94" stroke-width="1.5" stroke-dasharray="3 3"/>
               <g class="shake"><rect x="46" y="50" width="54" height="40" rx="3" fill="#9aa6ae"/><g stroke="#6f7b83" stroke-width="2"><path d="M52 56v28M60 56v28M68 56v28M76 56v28M84 56v28M92 56v28"/></g></g>
-              <g fill="#e2735c" class="glow"><rect x="54" y="36" width="6" height="14" rx="2"/><rect x="70" y="36" width="6" height="14" rx="2"/><rect x="86" y="36" width="6" height="14" rx="2"/></g>
+              <g fill="#c22d1d" class="glow"><rect x="54" y="36" width="6" height="14" rx="2"/><rect x="70" y="36" width="6" height="14" rx="2"/><rect x="86" y="36" width="6" height="14" rx="2"/></g>
               <g stroke="#cfd6db" stroke-width="1.6" class="flow" fill="none"><path d="M18 22h124M57 22v14M73 22v14M89 22v14M118 22v40M130 22v40"/></g>
               <rect x="112" y="62" width="24" height="28" rx="2" fill="#671204"/>
               <path class="flash" d="M121 70l-4 7h4l-2 7 6-9h-4l2-5z" fill="#f2b544"/>
@@ -669,7 +670,7 @@
               <rect x="0" y="74" width="160" height="6" fill="#5f8a4e"/>
               <g class="shake"><rect x="44" y="26" width="64" height="50" rx="3" fill="#5f7d5a"/><g stroke="#4b6447" stroke-width="2"><path d="M76 30v44M50 34h20M82 34h20"/></g></g>
               <path class="flash" d="M66 46l-8 14h16z" fill="#f2b544"/><path d="M66 51v4" stroke="#121212" stroke-width="2"/>
-              <g stroke="#e2735c" stroke-width="3" fill="none" stroke-linecap="round" class="flow"><path d="M76 76v18H8M76 94h76"/></g>
+              <g stroke="#c22d1d" stroke-width="3" fill="none" stroke-linecap="round" class="flow"><path d="M76 76v18H8M76 94h76"/></g>
               <g fill="#efe7d8" class="glow"><circle cx="8" cy="94" r="3"/><circle cx="152" cy="94" r="3"/></g>
             </svg><span class="label">MV and LV networks</span></button>
             <div class="gap-label">Backup and<br>renewables</div>
@@ -678,14 +679,14 @@
               <path d="M14 82 40 46h66L84 82z" fill="#2f5d86"/>
               <g stroke="#8fc0e4" stroke-width="1.2" class="shimmer"><path d="M33 56h70M24 69h73M51 46 38 82M73 46 62 82M95 46 84 82"/></g>
               <g stroke="#8a8f94" stroke-width="3"><path d="M34 82v14M76 82v14"/></g>
-              <rect x="112" y="64" width="34" height="32" rx="3" fill="#efe7d8"/><rect x="118" y="70" width="22" height="7" rx="1" fill="#2a2a2a"/><rect class="charge" x="118" y="70" width="22" height="7" rx="1" fill="#5f8a4e"/><rect x="118" y="81" width="14" height="4" rx="1" fill="#e2735c"/>
+              <rect x="112" y="64" width="34" height="32" rx="3" fill="#efe7d8"/><rect x="118" y="70" width="22" height="7" rx="1" fill="#2a2a2a"/><rect class="charge" x="118" y="70" width="22" height="7" rx="1" fill="#5f8a4e"/><rect x="118" y="81" width="14" height="4" rx="1" fill="#c22d1d"/>
             </svg><span class="label">Solar and batteries</span></button>
             <button class="zone" data-zone="generators" data-feed="gen"><svg viewBox="0 0 160 110" aria-hidden="true">
               <rect x="0" y="96" width="160" height="14" fill="#7d7468"/>
               <g class="shake"><rect x="22" y="40" width="112" height="56" rx="4" fill="#671204"/>
               <rect x="22" y="40" width="112" height="10" rx="3" fill="#8a2410"/>
               <g stroke="#3f0b03" stroke-width="2.4"><path d="M34 58v28M42 58v28M50 58v28M58 58v28M66 58v28"/></g>
-              <rect x="84" y="58" width="38" height="22" rx="2" fill="#efe7d8"/><rect x="88" y="62" width="16" height="6" fill="#5f8a4e"/><circle class="glow" cx="114" cy="69" r="4" fill="#e2735c"/>
+              <rect x="84" y="58" width="38" height="22" rx="2" fill="#efe7d8"/><rect x="88" y="62" width="16" height="6" fill="#5f8a4e"/><circle class="glow" cx="114" cy="69" r="4" fill="#c22d1d"/>
               <path d="M110 40V22h12" stroke="#8a8f94" stroke-width="5" fill="none"/></g>
               <g fill="#cfc6b8"><circle class="puff" cx="126" cy="18" r="5" opacity=".8"/><circle class="puff d2" cx="126" cy="18" r="4" opacity="0"/><circle class="puff d3" cx="126" cy="18" r="4" opacity="0"/></g>
             </svg><span class="label">Standby generators</span></button>
@@ -708,7 +709,7 @@
               <path d="M20 50 80 22l60 28z" fill="#671204"/><rect x="28" y="50" width="104" height="46" fill="#efe7d8"/>
               <g fill="#6fa8c9"><rect class="lit" x="36" y="58" width="16" height="12"/><rect class="lit d2" x="58" y="58" width="16" height="12"/><rect class="lit d1" x="86" y="58" width="16" height="12"/><rect class="lit d3" x="108" y="58" width="16" height="12"/></g>
               <rect x="72" y="74" width="16" height="22" fill="#9a6b3f"/><circle class="glow" cx="80" cy="38" r="6" fill="#f2b544"/>
-              <path d="M140 96V12" stroke="#8a8f94" stroke-width="2"/><path class="flag" d="M141 13h16l-4 6 4 6h-16z" fill="#e2735c"/>
+              <path d="M140 96V12" stroke="#8a8f94" stroke-width="2"/><path class="flag" d="M141 13h16l-4 6 4 6h-16z" fill="#c22d1d"/>
             </svg><span class="label">Education</span></button>
             <button class="zone" data-zone="commercial" data-load="2"><svg viewBox="0 0 160 110" aria-hidden="true">
               <rect x="0" y="96" width="160" height="14" fill="#7d7468"/>
@@ -729,7 +730,7 @@
             <button class="zone" data-zone="industrial" data-load="4"><svg viewBox="0 0 160 110" aria-hidden="true">
               <rect x="0" y="96" width="160" height="14" fill="#7d7468"/>
               <path d="M14 96V54l24 14V54l24 14V54l24 14V40h50v56z" fill="#9aa6ae"/>
-              <rect x="112" y="14" width="12" height="40" fill="#8a8f94"/><rect x="112" y="22" width="12" height="5" fill="#e2735c"/>
+              <rect x="112" y="14" width="12" height="40" fill="#8a8f94"/><rect x="112" y="22" width="12" height="5" fill="#c22d1d"/>
               <g fill="#cfc6b8"><circle class="puff" cx="118" cy="10" r="6" opacity=".85"/><circle class="puff d2" cx="118" cy="10" r="5" opacity="0"/><circle class="puff d3" cx="118" cy="10" r="5" opacity="0"/></g>
               <g fill="#6fa8c9"><rect class="lit" x="22" y="76" width="10" height="8"/><rect class="lit d2" x="46" y="76" width="10" height="8"/><rect class="lit d1" x="70" y="76" width="10" height="8"/></g>
               <g class="shake"><rect x="96" y="66" width="30" height="30" fill="#671204"/><path d="M96 74h30" stroke="#efe7d8" stroke-width="2"/></g>
@@ -758,7 +759,7 @@
             <button class="zone" data-zone="studies" data-all="1"><svg viewBox="0 0 160 110" aria-hidden="true">
               <rect x="16" y="14" width="128" height="82" rx="6" fill="#efe7d8"/>
               <g stroke="#b9b2a8" stroke-width="1"><path d="M30 80h104M30 62h104M30 44h104M30 26v54"/></g>
-              <path class="draw" d="M30 74l22-14 20 8 22-24 20 6 18-20" fill="none" stroke="#e2735c" stroke-width="3"/>
+              <path class="draw" d="M30 74l22-14 20 8 22-24 20 6 18-20" fill="none" stroke="#c22d1d" stroke-width="3"/>
               <path d="M30 78l22-6 20 2 22-10 20 2 18-8" fill="none" stroke="#3c6e96" stroke-width="2.5"/>
             </svg><span class="label">Studies and master plans</span></button>
             <button class="zone" data-zone="surveys" data-all="1"><svg viewBox="0 0 160 110" aria-hidden="true">
@@ -771,8 +772,8 @@
             <button class="zone" data-zone="maintenance" data-all="1"><svg viewBox="0 0 160 110" aria-hidden="true">
               <g class="spin-fast"><circle cx="100" cy="56" r="26" fill="#8a8f94"/><circle cx="100" cy="56" r="10" fill="#1a1a1a"/>
               <g fill="#8a8f94"><rect x="95" y="20" width="10" height="12"/><rect x="95" y="80" width="10" height="12"/><rect x="64" y="51" width="12" height="10"/><rect x="124" y="51" width="12" height="10"/></g></g>
-              <g class="swing"><path d="M30 92 72 50" stroke="#e2735c" stroke-width="10" stroke-linecap="round"/>
-              <path d="M66 32a14 14 0 1 0 22 18l-8-2-4-8 4-8z" fill="#e2735c"/></g>
+              <g class="swing"><path d="M30 92 72 50" stroke="#c22d1d" stroke-width="10" stroke-linecap="round"/>
+              <path d="M66 32a14 14 0 1 0 22 18l-8-2-4-8 4-8z" fill="#c22d1d"/></g>
             </svg><span class="label">Maintenance contracts</span></button>
           </div>
     
@@ -853,7 +854,6 @@
       </div>
       <div class="principles">
         <div class="principle reveal"><h3>Paid for deliverables, not hours</h3><p>Fees are set against defined deliverables at each stage, so you know what you are paying for before work starts.</p></div>
-        <div class="principle reveal"><h3>One engineer, by choice</h3><p>Deucon is a one-engineer practice on purpose. The engineer you meet is the engineer who designs, checks and signs off your work.</p></div>
       </div>
     </div>
   </section>
@@ -874,7 +874,7 @@
         <div class="stats">
           <div class="stat"><strong><span data-years></span></strong><span>years in consulting electrical engineering</span></div>
           <div class="stat"><strong>7</strong><span>years as a consulting firm director</span></div>
-          <div class="stat"><strong>KZN</strong><span>Durban based, working across the province</span></div>
+          <div class="stat"><strong>SA</strong><span>Durban based, working across South Africa</span></div>
         </div>
 
         <p class="bio">Gavin brings <span data-years></span> years of consulting electrical engineering experience to every Deucon project. Before founding Deucon in 2026, he spent seven years as a director of a Durban consulting engineering practice, after senior engineering roles at established South African and multinational consultancies.</p>
@@ -885,8 +885,9 @@
     </div>
   </section>
 
-  <!-- INSIGHTS -->
-  <section id="insights">
+  <!-- INSIGHTS: hidden for now (Gavin would rather not publish opinion pieces yet).
+       Remove the "hidden" attribute, and put the Insights links back in the menus, to show it again. -->
+  <section id="insights" hidden>
     <div class="wrap">
       <div class="insights-head reveal">
         <div class="section-head" style="margin-bottom:0">
@@ -917,6 +918,15 @@
     </div>
   </section>
 
+  <!-- HUMANKIND -->
+  <section id="humankind" class="humankind">
+    <div class="wrap">
+      <div class="section-head reveal" style="margin-bottom:0">
+        <h2>Humankind. Be both.</h2>
+      </div>
+    </div>
+  </section>
+
   <!-- CONTACT -->
   <section id="contact">
     <div class="wrap">
@@ -937,7 +947,7 @@
           </div>
           <div class="contact-item reveal">
             <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg></div>
-            <div><small>Location</small><span>Based in Durban, working across KwaZulu-Natal</span></div>
+            <div><small>Location</small><span>Based in Durban, working across South Africa</span></div>
           </div>
           <div class="reveal">
             <div class="social-label">Follow and contact Deucon</div>
@@ -992,7 +1002,6 @@
     <nav>
       <a href="#services">Services</a>
       <a href="#team">Leadership</a>
-      <a href="insights/">Insights</a>
       <a href="privacy/">Privacy</a>
       <a href="terms/">Terms</a>
       <a href="#contact">Contact</a>
@@ -1159,7 +1168,7 @@
   const intro = detail.innerHTML;
   const phone = window.matchMedia('(max-width: 900px)');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let current = null;
+  let current = null, hoverTimer = 0;
 
   // ---------- Desktop and tablet: hover, focus or tap shows a zone ----------
   function clear() {
@@ -1188,15 +1197,16 @@
   function reset() { current = null; clear(); zones.forEach(z => z.classList.remove('active')); detail.innerHTML = intro; }
 
   zones.forEach(z => {
-    z.addEventListener('mouseenter', () => { if (!phone.matches) show(z); });
+    // Hover intent: a tile only takes over the panel once the cursor rests on it, so sweeping
+    // across other tiles on the way to the panel does not replace what the visitor was reading.
+    z.addEventListener('mouseenter', () => { if (phone.matches) return; clearTimeout(hoverTimer); hoverTimer = setTimeout(() => show(z), current ? 220 : 0); });
+    z.addEventListener('mouseleave', () => clearTimeout(hoverTimer));
     z.addEventListener('focus', () => { if (!phone.matches) show(z); });
     z.addEventListener('click', () => { if (!phone.matches) show(z); });   // phone: tiles are display only
   });
-  document.getElementById('diagram').addEventListener('mouseleave', () => {
-    if (phone.matches) return;
-    if (document.activeElement && document.activeElement.classList.contains('zone')) return;
-    reset();
-  });
+  // The panel keeps the last zone shown when the cursor leaves the diagram, so the visitor can move
+  // across to it and click "Discuss a project like this". Hovering another tile replaces it.
+  phone.addEventListener('change', () => { if (phone.matches) reset(); });
 
   // ---------- Phone: the full list of every service, in diagram order ----------
   const list = document.getElementById('allServices');
