@@ -220,6 +220,20 @@
   .step h3 { font-size: 18px; margin: 22px 0 8px; }
   .step p { font-size: 15px; color: var(--muted-dark); }
 
+  .principles { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 56px; }
+  .principle { background: var(--bg-3); border: 1px solid var(--line-dark); border-left: 3px solid var(--red-tint); border-radius: 10px; padding: 24px 26px; }
+  .principle h3 { font-size: 18px; margin-bottom: 8px; }
+  .principle p { font-size: 16px; color: var(--muted-dark); }
+
+  /* Projects */
+  .project-format { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .format-item { background: var(--bg-3); border: 1px solid var(--line-dark); border-radius: 10px; padding: 22px; }
+  .format-item .n { font-family: var(--head); font-size: 12px; font-weight: 600; letter-spacing: .22em; color: var(--red-tint); }
+  .format-item h3 { font-size: 17px; margin: 10px 0 6px; }
+  .format-item p { font-size: 15px; color: var(--muted-dark); }
+  .projects-cta { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+  .projects-cta p { color: var(--muted-dark); }
+
   /* Director */
   .director { display: grid; grid-template-columns: 340px 1fr; gap: 56px; align-items: start; }
   .side { display: grid; gap: 24px; position: sticky; top: 100px; }
@@ -238,6 +252,7 @@
     aspect-ratio: 4/5; border-radius: 16px; background: radial-gradient(circle at 30% 20%, rgba(103,18,4,.55), transparent 60%), var(--bg-3);
     border: 1px solid var(--line-dark); display: grid; place-items: center; position: relative; overflow: hidden;
   }
+  .portrait-logo { width: 72%; height: auto; }
   .portrait .initials { font-family: var(--head); font-size: 92px; font-weight: 800; color: var(--grey); letter-spacing: -.02em; }
   .portrait .tag {
     position: absolute; left: 16px; bottom: 16px; right: 16px; background: rgba(239,231,216,.06); border: 1px solid var(--line-dark);
@@ -316,13 +331,11 @@
   footer { background: #0b0b0b; color: var(--muted-dark); padding: 40px 0; font-size: 14px; border-top: 1px solid var(--line-dark); }
   .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; align-items: center; }
   .foot .slogan { font-family: var(--head); font-size: 11px; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; color: var(--grey-text); margin-top: 4px; }
+  .foot .visits { font-size: 12px; color: var(--grey-text); margin-top: 6px; }
   .foot nav { display: flex; flex-wrap: wrap; gap: 22px; }
   .foot a { text-decoration: none; color: var(--muted-dark); }
   .foot a:hover { color: var(--cream); }
 
-  .option-switch { display: flex; justify-content: center; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line-dark); }
-  .option-switch a { font-size: 13px; color: var(--grey-text); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
-  .option-switch a:hover { color: var(--cream); text-decoration: underline; }
 
   .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
   .reveal.in { opacity: 1; transform: none; }
@@ -336,6 +349,7 @@
     .hero-card { max-width: 520px; }
     .services, .sectors { grid-template-columns: 1fr 1fr; }
     .insight-cards { grid-template-columns: 1fr; }
+    .project-format { grid-template-columns: 1fr 1fr; }
     .steps { grid-template-columns: 1fr 1fr; row-gap: 40px; }
     .step::before { display: none; }
     .strip-inner { grid-template-columns: 1fr 1fr; }
@@ -362,10 +376,12 @@
     .strip-item:first-child { border-top: 0; }
     form.quote { padding: 24px; }
     .stats { grid-template-columns: 1fr; }
+    .principles, .project-format { grid-template-columns: 1fr; }
     .insight-card { grid-template-columns: 1fr; }
     .insight-card img { aspect-ratio: 16/9; min-height: 0; }
   }
 </style>
+<script src="assets/visits.js"></script>
 </head>
 <body>
 
@@ -473,7 +489,7 @@
           <h2>A focused consultancy built on hands-on engineering.</h2>
         </div>
         <div class="body reveal">
-          <p>Deucon was founded by Gavin Meyer to give clients direct access to experienced electrical engineering, without the layers of a large firm. We work alongside architects, developers, facility owners and contractors to deliver electrical installations that are safe, efficient and built to last.</p>
+          <p>Deucon was founded by Gavin Meyer to give clients direct access to experienced electrical engineering, without the layers of a large firm. We work alongside architects, developers and contractors on electrical installations that are safe and built to last.</p>
           <p>From reticulation and building services to solar PV and backup power, we take responsibility for the design and stay involved through construction, testing and handover.</p>
         </div>
       </div>
@@ -500,7 +516,7 @@
       <div class="section-head reveal">
         <span class="eyebrow">Services</span>
         <h2>Electrical engineering across the full project lifecycle.</h2>
-        <p>Engage us for a single stage or the whole project. Scopes are tailored to the size and risk of each job.</p>
+        <p>Appoint Deucon for a single stage or for the whole project.</p>
       </div>
       <div class="services">
         <article class="service reveal">
@@ -549,7 +565,6 @@
       <div class="section-head reveal">
         <span class="eyebrow">Sectors</span>
         <h2>Where we work.</h2>
-        <p>The same disciplined approach, adapted to the demands of each environment.</p>
       </div>
       <div class="sectors">
         <!-- Each card: photo, sector, short description and "Typical work" tags.
@@ -588,8 +603,31 @@
     </div>
   </section>
 
+  <!-- PROJECTS: completed project one-pagers go here as work is completed.
+       Each project gets a page built from projects/template/index.html, and a card in this section
+       (photo, project, value, client) that replaces the format cards below once the first one is live. -->
+  <section id="projects" class="alt">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Projects</span>
+        <h2>Completed projects, one page each.</h2>
+        <p>Every completed Deucon project is written up on a single page, with the client's permission.</p>
+      </div>
+      <div class="project-format">
+        <div class="format-item reveal"><span class="n">01</span><h3>The brief</h3><p>What the client needed and the constraints on site.</p></div>
+        <div class="format-item reveal"><span class="n">02</span><h3>The scope</h3><p>What Deucon designed, managed and signed off.</p></div>
+        <div class="format-item reveal"><span class="n">03</span><h3>Value and client</h3><p>The project value and who it was for.</p></div>
+        <div class="format-item reveal"><span class="n">04</span><h3>Photographs</h3><p>The finished installation, from site.</p></div>
+      </div>
+      <div class="projects-cta reveal">
+        <a href="#contact" class="btn btn-primary">Request a proposal</a>
+        <p>Write-ups are added here as projects are completed.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- APPROACH -->
-  <section id="approach" class="alt">
+  <section id="approach">
     <div class="wrap">
       <div class="section-head reveal">
         <span class="eyebrow">How we work</span>
@@ -601,17 +639,20 @@
         <div class="step reveal"><div class="dot">3</div><h3>Detailed design</h3><p>Drawings, specifications and tender documents ready for pricing and approval.</p></div>
         <div class="step reveal"><div class="dot">4</div><h3>Construction and handover</h3><p>Site supervision, testing, commissioning and a complete close-out pack.</p></div>
       </div>
+      <div class="principles">
+        <div class="principle reveal"><h3>Paid for deliverables, not hours</h3><p>Fees are set against defined deliverables at each stage, so you know what you are paying for before work starts. No timesheets.</p></div>
+        <div class="principle reveal"><h3>One engineer, by choice</h3><p>Deucon is a one-engineer practice on purpose. The engineer you meet is the engineer who designs, checks and signs off your work.</p></div>
+      </div>
     </div>
   </section>
 
   <!-- LEADERSHIP -->
-  <section id="team">
+  <section id="team" class="alt">
     <div class="wrap director">
       <div class="side">
       <div class="portrait reveal">
-        <!-- Replace this block with <img src="gavin-meyer.jpg" alt="Gavin Meyer"> when a photo is available -->
-        <span class="initials">GM</span>
-        <div class="tag">Photo to follow</div>
+        <!-- Gavin prefers no personal photo: the Deucon logo stands here. Swap in the final logo file when it is ready. -->
+        <img class="portrait-logo" src="brand/logo/deucon-logo-tagline-on-dark.svg" alt="Deucon, Aimed Vision" width="240" height="110">
       </div>      </div>
       <div class="reveal">
         <span class="eyebrow">Leadership</span>
@@ -637,13 +678,12 @@
           <li>Leading multidisciplinary teams with architects and civil engineers, and managing clerks of works on site</li>
         </ul>
 
-        <blockquote>"Good electrical engineering is invisible. It just works, safely, for decades."</blockquote>
       </div>
     </div>
   </section>
 
   <!-- INSIGHTS -->
-  <section id="insights" class="alt">
+  <section id="insights">
     <div class="wrap">
       <div class="insights-head reveal">
         <div class="section-head" style="margin-bottom:0">
@@ -694,11 +734,7 @@
           </div>
           <div class="contact-item reveal">
             <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg></div>
-            <div><small>Office</small><span>Street address, City, South Africa</span></div>
-          </div>
-          <div class="contact-item reveal">
-            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-            <div><small>Hours</small><span>Monday to Friday, 08:00 – 17:00</span></div>
+            <div><small>Location</small><span>Based in Durban, working across KwaZulu-Natal</span></div>
           </div>
           <div class="reveal">
             <div class="social-label">Follow and contact Deucon</div>
@@ -747,6 +783,7 @@
       <img class="foot-logo" src="brand/logo/deucon-logo-on-dark.svg" alt="Deucon" width="118" height="30">
       &copy; <span id="year"></span> Deucon (Pty) Ltd. Electrical Engineering Consultants.
       <div class="slogan">Aimed Vision</div>
+      <div class="visits" data-visits hidden></div>
     </div>
     <nav>
       <a href="#services">Services</a>
@@ -757,8 +794,6 @@
     </nav>
     <div class="social" data-social></div>
   </div>
-  <!-- Design option switch: for presenting both options to Gavin -->
-  <div class="wrap option-switch"><a href="light/">View design option B (light) &rarr;</a></div>
 </footer>
 
 <script>
@@ -770,14 +805,14 @@
     facebook: 'https://www.facebook.com/',   // TODO: Deucon Facebook page URL
     linkedin: 'https://www.linkedin.com/in/gavin-meyer-b6798211a/',   // Gavin Meyer's personal LinkedIn profile
     youtube:  'https://www.youtube.com/',    // TODO: Deucon YouTube channel URL
-    email:    'gavin@deucon.co.za',
+    email:    'admin@deucon.co.za',
     cell:     '082 301 5338',
     // Gavin's years of experience, shown in the hero, the strip and his profile.
     // His LinkedIn shows engineering roles from February 2005, which is over 20 years.
     years:    '20+',
-    // Web app link from the Deucon Leads Google Sheet (Apps Script > Deploy > Web app).
-    // Leave empty to fall back to opening the visitor's email app.
-    leadsEndpoint: 'https://script.google.com/macros/s/AKfycbyCJuUB5WJynNYaGxkfGpP0r_u0UHapSZA8bMl6qdeqVwSREUGgMk60lpme643ZSVTsOA/exec'
+    // Web app link from the Deucon Leads Google Sheet: set once in assets/visits.js (also used by the visit counter).
+    // Leave it empty there to fall back to opening the visitor's email app.
+    leadsEndpoint: window.DEUCON_ENDPOINT || ''
   };
   document.querySelectorAll('[data-years]').forEach(el => { el.textContent = DEUCON.years; });
 

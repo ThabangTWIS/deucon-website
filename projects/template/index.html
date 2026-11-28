@@ -1,0 +1,109 @@
+<!doctype html>
+<!--
+  PROJECT ONE-PAGER TEMPLATE (not linked from the site, hidden from search engines).
+
+  To publish a project:
+  1. Copy this folder to projects/<short-project-name>/ (for example projects/durban-north-school/).
+  2. Replace every [BRACKETED] field. Only publish the client's name, value and photos with their permission.
+  3. Put photos in images/projects/<short-project-name>/ (about 1600px wide for the main photo).
+  4. Remove the "noindex" robots line below.
+  5. Add a card for it in the Projects section of index.html.
+
+  The page prints cleanly on A4, so the same page can go into tenders.
+  Same strict rule as the main site: no em dash characters anywhere.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>[Project name] | Deucon Projects</title>
+<meta name="description" content="[One sentence: what Deucon delivered, for whom, where.]">
+<link rel="icon" href="../../brand/logo/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../insights/insights.css">
+<script src="../../assets/visits.js"></script>
+<style>
+  .facts-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 0 0 32px; }
+  .facts-grid div { background: #efe5d6; border-top: 3px solid var(--red); border-radius: 0 0 8px 8px; padding: 14px 16px; }
+  .facts-grid small { display: block; font-family: var(--head); font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--muted-light); }
+  .facts-grid strong { color: var(--ink-text); font-size: 16px; }
+  .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 28px 0; }
+  .gallery img { border-radius: 10px; aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+  @media (max-width: 640px) { .facts-grid, .gallery { grid-template-columns: 1fr 1fr; } }
+  @media print {
+    header.site, footer, .cta-box, .back { display: none !important; }
+    .article-hero { background: #fff !important; padding-top: 0; }
+    .article-hero h1 { color: #1c1a19; }
+    article.post .content { padding: 16px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav" id="nav">
+    <a href="../../" class="logo" aria-label="Deucon home"><img src="../../brand/logo/deucon-logo-on-dark.svg" alt="Deucon" width="150" height="38"></a>
+    <a href="../../#contact" class="btn btn-primary">Request a proposal</a>
+  </div>
+</header>
+
+<main>
+  <section class="article-hero">
+    <div class="wrap">
+      <a class="back" href="../../#projects">&larr; All projects</a>
+      <h1>[Project name]</h1>
+      <div class="meta"><span class="cat">[Sector, e.g. Public and institutional]</span><span>[Town or area]</span><span>Completed [Month Year]</span></div>
+      <p class="lede">[Two sentences: what the client needed, and what Deucon delivered.]</p>
+      <img class="hero-img" src="../../images/projects/[project]/main.jpg" alt="[What the photo shows]" width="1600" height="800">
+    </div>
+  </section>
+
+  <article class="post">
+    <div class="content">
+      <div class="facts-grid">
+        <div><small>Client</small><strong>[Client, with permission]</strong></div>
+        <div><small>Project value</small><strong>[R value, with permission]</strong></div>
+        <div><small>Deucon's role</small><strong>[e.g. Design and supervision]</strong></div>
+        <div><small>Duration</small><strong>[e.g. 8 months]</strong></div>
+      </div>
+
+      <h2>The brief</h2>
+      <p>[What the client needed, the site, and the constraints: supply, budget, programme.]</p>
+
+      <h2>What Deucon delivered</h2>
+      <ul>
+        <li>[Scope item, e.g. Bulk supply application and 500 kVA mini-substation]</li>
+        <li>[Scope item]</li>
+        <li>[Scope item]</li>
+      </ul>
+
+      <h2>The result</h2>
+      <p>[The outcome in plain terms: what now works, what it saved, what was handed over.]</p>
+
+      <div class="gallery">
+        <img src="../../images/projects/[project]/1.jpg" alt="[What the photo shows]" width="800" height="600" loading="lazy">
+        <img src="../../images/projects/[project]/2.jpg" alt="[What the photo shows]" width="800" height="600" loading="lazy">
+      </div>
+
+      <div class="cta-box">
+        <div><h3>Planning something similar?</h3><p>Tell us about your project.</p></div>
+        <a class="btn btn-primary" href="../../#contact">Request a proposal</a>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <img class="foot-logo" src="../../brand/logo/deucon-logo-on-dark.svg" alt="Deucon" width="118" height="30">
+      &copy; 2026 Deucon (Pty) Ltd. Electrical Engineering Consultants.
+      <div class="slogan">Aimed Vision</div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
