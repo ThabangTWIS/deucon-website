@@ -275,34 +275,36 @@
   .flow .service-entry .art svg { width: 100%; height: auto; display: block; overflow: visible; }
   .flow .service-entry h3 { font-family: var(--head); color: var(--cream); font-size: 18px; margin: 0 0 6px; line-height: 1.25; }
   .flow .service-entry p { margin: 0 0 10px; font-size: 15px; }
-  .flow .service-entry.flash-target { animation: target 1.6s ease; border-radius: 10px; }
-  @keyframes target { 0% { background: rgba(226,115,92,.18); } 100% { background: transparent; } }
   /* Tablet: stack; the panel sits at the bottom of the screen */
   @media (max-width: 1120px) {
     .flow .layout { grid-template-columns: 1fr; }
     .flow .detail { position: sticky; top: auto; bottom: 12px; max-height: 46vh; overflow: auto; box-shadow: 0 -12px 40px rgba(0,0,0,.6); }
     .flow .detail .art { display: none; }
   }
-  /* Phone: tiles reveal on scroll, the panel gives way to the full list */
+  /* Phone: one tile at a time. The tile nearest the middle of the screen fades in, lights up and
+     animates; scrolling on fades it out and brings the next one in. The full list follows. */
   @media (max-width: 900px) {
     .flow .intro .desk { display: none; }
     .flow .intro .touch { display: inline; }
-    .flow .row-main { grid-template-columns: 1fr 1fr; row-gap: 12px; column-gap: 12px; }
-    .flow .row-main .seg, .flow .row-main .gap-label, .flow .drops, .flow .stubs, .flow .bus { display: none; }
-    .flow .row-loads { grid-template-columns: repeat(3, 1fr); row-gap: 12px; column-gap: 12px; margin-top: 12px; }
-    .flow .band { grid-template-columns: 1fr; }
+    .flow .row-main, .flow .row-loads, .flow .band { display: grid; grid-template-columns: 1fr; row-gap: 22vh; }
+    .flow .row-loads, .flow .band { margin-top: 22vh; }
+    .flow .row-main .seg, .flow .row-main .gap-label, .flow .drops, .flow .stubs, .flow .bus, .flow .band-title { display: none; }
+    .flow .band { border: 0; padding: 0; }
+    .flow .diagram .zone, .flow .band .zone { display: block; width: min(300px, 86%); justify-self: center; text-align: center; padding: 14px 12px; cursor: default; }
+    .flow .band .zone .label { margin-top: 6px; }
+    .flow .zone .label { font-size: 15px; }
+    .flow .diagram { padding: 4vh 0 10vh; }
     .flow .detail { display: none; }
     .flow .all-services { display: block; }
-    .flow.js-ready .diagram .zone { opacity: 0; transform: translateY(18px); }
+    .flow.js-ready .diagram .zone { opacity: 0; transform: translateY(24px) scale(.96); transition: opacity .45s ease, transform .45s ease, border-color .3s ease, background .3s ease; }
     .flow.js-ready .diagram .zone.in { opacity: 1; transform: none; }
     .flow .zone:hover, .flow .zone.active { transform: none; }
   }
   @media (max-width: 560px) {
-    .flow .row-loads { grid-template-columns: 1fr 1fr; }
     .flow .service-entry { grid-template-columns: 70px 1fr; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .flow *::before, .flow *::after { animation: none !important; transition: none !important; }
+    .flow *, .flow *::before, .flow *::after { animation: none !important; transition: none !important; }
     .flow .zone:hover, .flow .zone.active { transform: none; }
     .flow.js-ready .diagram .zone { opacity: 1 !important; transform: none !important; }
   }
@@ -371,13 +373,6 @@
   .stat { background: var(--bg-3); border: 1px solid var(--line-dark); border-top: 2px solid var(--red-tint); border-radius: 10px; padding: 16px; }
   .stat strong { display: block; font-family: var(--head); font-weight: 800; font-size: 30px; line-height: 1.1; color: var(--cream); }
   .stat > span { font-size: 13px; color: var(--muted-dark); }
-  .hl-title { font-size: 17px; margin: 26px 0 12px; }
-  .highlights { margin: 0; padding: 0; list-style: none; display: grid; gap: 9px; }
-  .highlights li { position: relative; padding-left: 28px; font-size: 15px; color: var(--cream); }
-  .highlights li::before {
-    content: ""; position: absolute; left: 0; top: 4px; width: 16px; height: 16px; border-radius: 3px;
-    background: var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 12 12 4' stroke='%23efe7d8' stroke-width='2' stroke-linecap='square'/%3E%3C/svg%3E") center/12px no-repeat;
-  }
   .portrait {
     aspect-ratio: 4/5; border-radius: 16px; background: radial-gradient(circle at 30% 20%, rgba(103,18,4,.55), transparent 60%), var(--bg-3);
     border: 1px solid var(--line-dark); display: grid; place-items: center; position: relative; overflow: hidden;
@@ -454,9 +449,6 @@
   .social a:hover { background: var(--red); border-color: var(--red); transform: translateY(-2px); }
   .social svg { width: 20px; height: 20px; }
   .social-label { font-family: var(--head); font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .22em; color: var(--grey-text); margin-top: 12px; }
-  .foot .social { margin-top: 0; }
-  .foot .social a { width: 38px; height: 38px; }
-  .foot .social svg { width: 17px; height: 17px; }
 
   footer { background: #0b0b0b; color: var(--muted-dark); padding: 40px 0; font-size: 14px; border-top: 1px solid var(--line-dark); }
   .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; align-items: center; }
@@ -881,7 +873,7 @@
         <div class="step reveal"><div class="dot">4</div><h3>Construction and handover</h3><p>Site supervision, testing, commissioning and a complete close-out pack.</p></div>
       </div>
       <div class="principles">
-        <div class="principle reveal"><h3>Paid for deliverables, not hours</h3><p>Fees are set against defined deliverables at each stage, so you know what you are paying for before work starts. No timesheets.</p></div>
+        <div class="principle reveal"><h3>Paid for deliverables, not hours</h3><p>Fees are set against defined deliverables at each stage, so you know what you are paying for before work starts.</p></div>
         <div class="principle reveal"><h3>One engineer, by choice</h3><p>Deucon is a one-engineer practice on purpose. The engineer you meet is the engineer who designs, checks and signs off your work.</p></div>
       </div>
     </div>
@@ -909,15 +901,6 @@
         <p class="bio">Gavin brings <span data-years></span> years of consulting electrical engineering experience to every Deucon project. Before founding Deucon in 2026, he spent seven years as a director of a Durban consulting engineering practice, after senior engineering roles at established South African and multinational consultancies.</p>
         <p class="bio">He has delivered the full project cycle many times over: preliminary and detailed design, specifications and bills of quantities, public tender documents and evaluations, site supervision, contractor payment certification, and close-out with as-built drawings and O&amp;M manuals.</p>
 
-        <h3 class="hl-title">Career highlights</h3>
-        <ul class="highlights">
-          <li>Witness testing of MV switchgear, LV distribution boards, standby generators and pump station control boards</li>
-          <li>Substation earth mat resistance and lightning protection testing</li>
-          <li>Load flow and fault level studies, including a 20-year rural electrification master plan</li>
-          <li>Maximum demand control study for the potrooms of an aluminium smelter</li>
-          <li>Public sector tenders, bid documentation and tender evaluation reports</li>
-          <li>Leading multidisciplinary teams with architects and civil engineers, and managing clerks of works on site</li>
-        </ul>
 
       </div>
     </div>
@@ -1033,7 +1016,6 @@
       <a href="privacy/">Privacy</a>
       <a href="#contact">Contact</a>
     </nav>
-    <div class="social" data-social></div>
   </div>
 </footer>
 
@@ -1227,13 +1209,7 @@
   zones.forEach(z => {
     z.addEventListener('mouseenter', () => { if (!phone.matches) show(z); });
     z.addEventListener('focus', () => { if (!phone.matches) show(z); });
-    z.addEventListener('click', () => {
-      if (phone.matches) {                       // phone: jump to this zone's entry in the list
-        const entry = document.getElementById('svc-' + z.dataset.zone);
-        entry.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'start' });
-        entry.classList.remove('flash-target'); void entry.offsetWidth; entry.classList.add('flash-target');
-      } else show(z);
-    });
+    z.addEventListener('click', () => { if (!phone.matches) show(z); });   // phone: tiles are display only
   });
   document.getElementById('diagram').addEventListener('mouseleave', () => {
     if (phone.matches) return;
@@ -1254,28 +1230,35 @@
     list.appendChild(entry);
   });
 
-  // ---------- Phone: tiles fade in on scroll, then light up and animate while on screen ----------
-  if ('IntersectionObserver' in window) {
-    const timers = new WeakMap();
-    const io = new IntersectionObserver(entries => {
-      if (!phone.matches) return;
-      entries.forEach(e => {
-        const z = e.target;
-        if (e.isIntersecting) {
-          z.classList.add('in');
-          clearTimeout(timers.get(z));
-          timers.set(z, setTimeout(() => z.classList.add('live'), reduced.matches ? 0 : 450));
-        } else {
-          clearTimeout(timers.get(z));
-          z.classList.remove('live');             // quiet once scrolled past
-        }
-      });
-    }, { threshold: 0.6 });
-    zones.forEach(z => io.observe(z));
-    phone.addEventListener('change', () => { if (!phone.matches) zones.forEach(z => z.classList.remove('live')); });
-  } else {
-    zones.forEach(z => z.classList.add('in', 'live'));
+  // ---------- Phone: one tile at a time ----------
+  // The tile nearest the middle of the screen fades in, then lights up and animates.
+  // Scrolling on fades it out and brings the next one in, alone.
+  let shown = null, liveTimer = 0, ticking = false;
+  function pick() {
+    ticking = false;
+    if (!phone.matches) return;
+    const mid = (innerHeight + 76) / 2;           // middle of the area below the sticky header
+    let best = null, bestDist = Infinity;
+    zones.forEach(z => {
+      const r = z.getBoundingClientRect();
+      const dist = Math.abs(r.top + r.height / 2 - mid);
+      if (dist < bestDist) { best = z; bestDist = dist; }
+    });
+    if (bestDist > innerHeight * 0.45) best = null;   // past the diagram: nothing showing
+    if (best === shown) return;
+    if (shown) shown.classList.remove('in', 'live');
+    clearTimeout(liveTimer);
+    shown = best;
+    if (shown) {
+      shown.classList.add('in');
+      liveTimer = setTimeout(() => shown && shown.classList.add('live'), reduced.matches ? 0 : 450);
+    }
   }
+  const queue = () => { if (!ticking) { ticking = true; requestAnimationFrame(pick); } };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  phone.addEventListener('change', () => { zones.forEach(z => z.classList.remove('in', 'live')); shown = null; queue(); });
+  pick();
 
   // "Discuss a project like this" preselects the matching service in the enquiry form
   document.getElementById('flow').addEventListener('click', e => {
