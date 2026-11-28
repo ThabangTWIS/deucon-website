@@ -12,3 +12,6 @@ node_modules/
 # Design review output (screenshots, reports)
 .taste-skill/
 light/.taste-skill/
+
+# Prototypes for review, not published
+prototypes/

@@ -37,7 +37,7 @@ These rules are also written at the top of `index.html`.
 ## To do
 
 - [ ] **Company profile download.** A one-page PDF capability statement for tenders (services, experience, contact). Build a download link into the site once the profile is ready.
-- [ ] **Services flow diagram.** Interactive schematic (power station, substation, building, generator, solar) with clickable zones linking to sectors and projects. Waiting on Thabang's sketch; Gavin's reference is the Vertex website's pipeline visual.
+- [x] **Services flow diagram.** Done: the Services section is now an interactive diagram from the grid to the building. Its wording (title, summary, examples, form option) lives in the `ZONES` object in the last script of `index.html`. Later: link zones to project write-ups once they exist.
 - [ ] **Final logo.** Swap the final files into `brand/logo/` (same filenames) once Gavin picks from the 3 to 4 concepts, including the simplified "D" mark. The leadership tile shows the logo, not a photo, at Gavin's request.
 - [ ] **Gavin's CV.** Refine the services list, his background and the "Service needed" options in the form.
 - [ ] **First project write-up.** Copy `projects/template/`, fill it in with the client's permission, and add its card to the Projects section.
