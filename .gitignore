@@ -15,3 +15,6 @@ light/.taste-skill/
 
 # Prototypes for review, not published
 prototypes/
+
+# Private notes and email drafts, not published
+notes/
