@@ -165,7 +165,15 @@
      Phone:   tiles fade in, then light up while on screen; the full list of services follows. */
   #services .wrap { max-width: 1320px; }
   .flow { --wire: #3a3a3a; --wire-on: #e2735c; --gap: 24px; }
-  .flow .section-head { max-width: 720px; margin-bottom: 40px; }
+  .flow .section-head { max-width: 720px; margin-bottom: 0; }
+  .flow > .intro { max-width: 720px; font-size: 18px; color: var(--muted-dark); margin: 0 0 40px; }
+  /* Phone: the site header and the Services title stay pinned while the tiles swap */
+  @media (max-width: 900px) {
+    .flow .section-head { position: sticky; top: 76px; z-index: 6; background: var(--bg-2); margin: 0 -24px; padding: 12px 24px 14px; border-bottom: 1px solid var(--line-dark); }
+    .flow .section-head h2 { font-size: 24px; margin: 6px 0 0; }
+    .flow > .intro { font-size: 16px; margin: 18px 0 0; }
+  }
+  @media (max-width: 640px) { .flow .section-head { margin: 0 -16px; padding: 12px 16px 14px; } }
   .flow a.link { display: inline-flex; align-items: center; gap: 6px; color: var(--red-tint); font-family: var(--head); font-weight: 600; font-size: 13px; letter-spacing: .02em; text-decoration: none; }
   .flow a.link:hover { color: var(--cream); }
   .flow .intro { max-width: 640px; font-size: 17px; margin: 0 0 40px; }
@@ -628,8 +636,8 @@
       <div class="section-head reveal">
         <span class="eyebrow">Services</span>
         <h2>From the grid to your building.</h2>
-        <p class="intro"><span class="desk">Hover over any part of the network to see where Deucon works on it, with examples from Gavin Meyer's <span data-years></span> years of projects.</span><span class="touch">Scroll through the network from the grid to your building, then read where Deucon works on each part, with examples from Gavin Meyer's <span data-years></span> years of projects.</span> Design, tender documents, site supervision and close-out, for a single stage or the whole project.</p>
       </div>
+      <p class="intro reveal"><span class="desk">Hover over any part of the network to see where Deucon works on it, with examples from Gavin Meyer's <span data-years></span> years of projects.</span><span class="touch">Scroll through the network from the grid to your building, then read where Deucon works on each part, with examples from Gavin Meyer's <span data-years></span> years of projects.</span> Design, tender documents, site supervision and close-out, for a single stage or the whole project.</p>
       <div class="layout">
         <div class="diagram" id="diagram">
           <div class="row-main">
@@ -1214,10 +1222,12 @@
   // The tile nearest the middle of the screen fades in, then lights up and animates.
   // Scrolling on fades it out and brings the next one in, alone.
   let shown = null, liveTimer = 0, ticking = false;
+  const title = document.querySelector('#flow .section-head');
   function pick() {
     ticking = false;
     if (!phone.matches) return;
-    const mid = (innerHeight + 76) / 2;           // middle of the area below the sticky header
+    const top = Math.max(76, title.getBoundingClientRect().bottom);
+    const mid = (innerHeight + top) / 2;          // middle of the area below the pinned header and title
     let best = null, bestDist = Infinity;
     zones.forEach(z => {
       const r = z.getBoundingClientRect();
