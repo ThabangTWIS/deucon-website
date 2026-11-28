@@ -325,7 +325,8 @@
     border: 1px solid var(--line-dark);
   }
   /* Sector photo: set with style="--img:url(...)" on the card. */
-  .sector.has-img { min-height: 320px; background: var(--bg) var(--img) center/cover no-repeat; }
+  /* The photo stays inside the border (padding-box), so no unshaded sliver shows through the translucent border at the edges. */
+  .sector.has-img { min-height: 320px; background: var(--bg) var(--img) center/cover no-repeat padding-box; }
   .sector.has-img::before {
     content: ""; position: absolute; inset: 0; z-index: 0;
     background: linear-gradient(180deg, rgba(18,18,18,0) 0%, rgba(18,18,18,0) 45%, rgba(18,18,18,.72) 76%, rgba(18,18,18,.94) 100%);
