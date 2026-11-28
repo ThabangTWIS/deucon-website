@@ -11,7 +11,8 @@ Plain HTML, CSS and a little JavaScript. There is no build step, no database and
 | `index.html` | The homepage |
 | `insights/` | Blog index, articles and the shared `insights.css` |
 | `projects/template/` | Project one-pager template (not linked, hidden from search engines) |
-| `privacy/` | Privacy notice (POPIA) |
+| `privacy/` | Privacy notice (POPIA), including cookies and the visit counter |
+| `terms/` | Terms of use (draft for Gavin to review; company name, registration number and address still to add) |
 | `assets/visits.js` | Lead tracker link and the silent visit counter, loaded on every page |
 | `brand/logo/` | Logo files (SVG and PNG), favicon and social profile picture |
 | `images/` | Sector and article photos |

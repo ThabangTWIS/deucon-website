@@ -1,0 +1,105 @@
+<!doctype html>
+<!-- README: same strict rules as the main site. No em dash characters anywhere.
+     DRAFT terms of use for Gavin to review before real use.
+     Company details (registered name, registration number, address) are left out for now at Thabang's request;
+     add them under "About these terms" once Gavin supplies them. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms of Use | Deucon</title>
+<meta name="description" content="The terms that apply when you use the Deucon website, including how to read the information on it.">
+<link rel="icon" href="../brand/logo/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../brand/logo/favicon.png" sizes="32x32" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../insights/insights.css">
+<script src="../assets/visits.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav" id="nav">
+    <a href="../" class="logo" aria-label="Deucon home"><img src="../brand/logo/deucon-logo-on-dark.svg" alt="Deucon" width="150" height="38"></a>
+    <ul class="nav-links">
+      <li><a href="../#about">About</a></li>
+      <li><a href="../#services">Services</a></li>
+      <li><a href="../#sectors">Sectors</a></li>
+      <li><a href="../#team">Leadership</a></li>
+      <li><a href="../insights/">Insights</a></li>
+    </ul>
+    <a href="../#contact" class="btn btn-primary">Request a proposal</a>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" id="menuBtn">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Legal</span>
+      <h1>Terms of use</h1>
+      <p>The terms that apply when you use this website.</p>
+    </div>
+  </section>
+
+  <article class="post">
+    <div class="content">
+      <p>This website is published by Deucon ("Deucon", "we"), an electrical engineering consultancy based in Durban, KwaZulu-Natal. By using the site, you agree to these terms. If you do not agree, please do not use it.</p>
+
+      <h2>General information, not engineering advice</h2>
+      <p>The content on this website, including our articles, is general information about electrical engineering in South Africa. It is not advice for your particular site or project, and it does not replace a design, inspection or certificate by a registered professional. Standards, by-laws and utility requirements change, and every installation is different. Before acting on anything you read here, please speak to us or another qualified engineer about your situation.</p>
+      <p>We work to keep the content accurate and up to date, but we cannot guarantee that it is complete or current at all times.</p>
+
+      <h2>Project examples</h2>
+      <p>Examples of past work describe Gavin Meyer's professional experience, including work carried out before Deucon was founded. Project values are approximate. Client and project names are only published with permission.</p>
+
+      <h2>Images</h2>
+      <p>Some images on this website are AI-generated placeholders that illustrate the kind of work we do. They do not show actual Deucon projects, and they will be replaced with project photographs as work is completed.</p>
+
+      <h2>Enquiries are not appointments</h2>
+      <p>Sending an enquiry through this website does not create an appointment or a contract. Any work is carried out under a separate written appointment or agreement that sets out the scope, fees and terms.</p>
+
+      <h2>Copyright and trademarks</h2>
+      <p>The text, graphics, diagrams and the Deucon name and logo on this website belong to Deucon unless stated otherwise. You may view, print and share pages for your own reference. You may not copy, republish or sell the content, or use the Deucon name or logo, without our written permission.</p>
+
+      <h2>Links to other websites</h2>
+      <p>We may link to other websites, such as those of utilities, regulators or social media platforms. We are not responsible for their content or how they handle your information.</p>
+
+      <h2>Limitation of liability</h2>
+      <p>To the extent the law allows, Deucon is not liable for any loss or damage that arises from using this website or relying on its content. Nothing in these terms limits any rights you have under the Consumer Protection Act, 2008, or any other law that cannot be excluded.</p>
+
+      <h2>Your privacy</h2>
+      <p>How we handle personal information you send us, and how this site counts visits without cookies, is explained in our <a href="../privacy/">privacy notice</a>.</p>
+
+      <h2>About these terms</h2>
+      <p>These terms are governed by the laws of the Republic of South Africa. We may update them from time to time, and the date below shows when they last changed.</p>
+
+      <h2>Contact</h2>
+      <p>Email: <a data-link="email" href="mailto:admin@deucon.co.za">admin@deucon.co.za</a></p>
+
+      <p class="disclaimer">Last updated: 28 November 2026.</p>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <img class="foot-logo" src="../brand/logo/deucon-logo-on-dark.svg" alt="Deucon" width="118" height="30">
+      &copy; <span id="year">2026</span> Deucon (Pty) Ltd. Electrical Engineering Consultants.
+      <div class="slogan">Aimed Vision</div>
+    </div>
+    <nav><a href="../#services">Services</a><a href="../insights/">Insights</a><a href="../privacy/">Privacy</a><a href="./">Terms</a><a href="../#contact">Contact</a></nav>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const nav = document.getElementById('nav'), btn = document.getElementById('menuBtn');
+  btn.addEventListener('click', () => btn.setAttribute('aria-expanded', nav.classList.toggle('open')));
+</script>
+</body>
+</html>
