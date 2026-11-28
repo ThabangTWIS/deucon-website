@@ -357,13 +357,9 @@
   .principle p { font-size: 16px; color: var(--muted-dark); }
 
   /* Projects */
-  .project-format { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-  .format-item { background: var(--bg-3); border: 1px solid var(--line-dark); border-radius: 10px; padding: 22px; }
-  .format-item .n { font-family: var(--head); font-size: 12px; font-weight: 600; letter-spacing: .22em; color: var(--red-tint); }
-  .format-item h3 { font-size: 17px; margin: 10px 0 6px; }
-  .format-item p { font-size: 15px; color: var(--muted-dark); }
   .projects-cta { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
-  .projects-cta p { color: var(--muted-dark); }
+  .soon { display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; border: 1px dashed rgba(226,115,92,.5); border-radius: 4px; font-family: var(--head); font-size: 13px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--red-tint); }
+  .soon::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--red-tint); box-shadow: 0 0 0 4px rgba(226,115,92,.18); }
 
   /* Director */
   .director { display: grid; grid-template-columns: 340px 1fr; gap: 56px; align-items: start; }
@@ -470,7 +466,6 @@
     .hero-card { max-width: 520px; }
     .sectors { grid-template-columns: 1fr 1fr; }
     .insight-cards { grid-template-columns: 1fr; }
-    .project-format { grid-template-columns: 1fr 1fr; }
     .steps { grid-template-columns: 1fr 1fr; row-gap: 40px; }
     .step::before { display: none; }
     .strip-inner { grid-template-columns: 1fr 1fr; }
@@ -497,7 +492,7 @@
     .strip-item:first-child { border-top: 0; }
     form.quote { padding: 24px; }
     .stats { grid-template-columns: 1fr; }
-    .principles, .project-format { grid-template-columns: 1fr; }
+    .principles { grid-template-columns: 1fr; }
     .insight-card { grid-template-columns: 1fr; }
     .insight-card img { aspect-ratio: 16/9; min-height: 0; }
   }
@@ -825,25 +820,17 @@
     </div>
   </section>
 
-  <!-- PROJECTS: completed project one-pagers go here as work is completed.
-       Each project gets a page built from projects/template/index.html, and a card in this section
-       (photo, project, value, client) that replaces the format cards below once the first one is live. -->
+  <!-- PROJECTS: "Coming soon" for now. When the first write-up is ready (built from projects/template/index.html),
+       replace the coming-soon line with project cards (photo, project, value, client). -->
   <section id="projects" class="alt">
     <div class="wrap">
-      <div class="section-head reveal">
+      <div class="section-head reveal" style="margin-bottom:28px">
         <span class="eyebrow">Projects</span>
-        <h2>Completed projects, one page each.</h2>
-        <p>Every completed Deucon project is written up on a single page, with the client's permission.</p>
+        <h2>Completed projects.</h2>
       </div>
-      <div class="project-format">
-        <div class="format-item reveal"><span class="n">01</span><h3>The brief</h3><p>What the client needed and the constraints on site.</p></div>
-        <div class="format-item reveal"><span class="n">02</span><h3>The scope</h3><p>What Deucon designed, managed and signed off.</p></div>
-        <div class="format-item reveal"><span class="n">03</span><h3>Value and client</h3><p>The project value and who it was for.</p></div>
-        <div class="format-item reveal"><span class="n">04</span><h3>Photographs</h3><p>The finished installation, from site.</p></div>
-      </div>
-      <div class="projects-cta reveal">
+      <div class="projects-cta reveal" style="margin-top:0">
+        <span class="soon">Coming soon</span>
         <a href="#contact" class="btn btn-primary">Request a proposal</a>
-        <p>Write-ups are added here as projects are completed.</p>
       </div>
     </div>
   </section>
