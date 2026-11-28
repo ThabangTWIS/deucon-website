@@ -320,7 +320,7 @@
   .sector.has-img { min-height: 320px; background: var(--bg) var(--img) center/cover no-repeat; }
   .sector.has-img::before {
     content: ""; position: absolute; inset: 0; z-index: 0;
-    background: linear-gradient(180deg, rgba(18,18,18,.1) 0%, rgba(18,18,18,.45) 30%, rgba(18,18,18,.86) 58%, rgba(18,18,18,.96) 100%);
+    background: linear-gradient(180deg, rgba(18,18,18,0) 0%, rgba(18,18,18,0) 45%, rgba(18,18,18,.72) 76%, rgba(18,18,18,.94) 100%);
     transition: opacity .3s ease;
   }
   .sector.has-img:hover::before { opacity: .88; }
@@ -328,17 +328,7 @@
   .sector.has-img h3, .sector.has-img p { text-shadow: 0 1px 8px rgba(0,0,0,.6); }
   .sector h3 { font-size: 19px; margin: 18px 0 6px; }
   .sector p { font-size: 14px; color: rgba(239,231,216,.85); }
-  .sector .work-label {
-    display: block; margin-top: 14px; font-family: var(--head); font-size: 10px; font-weight: 600; letter-spacing: .24em;
-    text-transform: uppercase; color: var(--red-tint);
-  }
-  .sector .tags { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-  .sector .tags li {
-    font-size: 12px; font-weight: 500; color: var(--cream); line-height: 1.3;
-    padding: 5px 10px; border-radius: 3px;
-    background: rgba(18,18,18,.6); border: 1px solid rgba(226,115,92,.45);
-    backdrop-filter: blur(4px);
-  }
+  .section-head .photo-note { font-size: 14px; color: var(--grey-text); font-style: italic; margin-top: 4px; }
 
   /* Process */
   .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; position: relative; }
@@ -798,39 +788,29 @@
       <div class="section-head reveal">
         <span class="eyebrow">Sectors</span>
         <h2>Where we work.</h2>
+        <p class="photo-note">The images in this section are AI-generated placeholders and will be replaced with photos from Deucon projects soon.</p>
       </div>
       <div class="sectors">
-        <!-- Each card: photo, sector, short description and "Typical work" tags.
-             When Gavin supplies real projects he is happy to share, they can replace or sit alongside the tags. -->
+        <!-- Each card: photo, sector and short description.
+             The photos are AI-generated placeholders: swap in real project photos (same filenames) as work is completed,
+             then remove the placeholder note under the heading. -->
         <div class="sector reveal has-img" style="--img:url('images/sectors/commercial.jpg')">
           <h3>Commercial and retail</h3><p>Offices, shopping centres and mixed-use developments.</p>
-          <span class="work-label">Typical work</span>
-          <ul class="tags"><li>Tenant installations</li><li>LED lighting retrofits</li><li>Backup power</li></ul>
         </div>
         <div class="sector reveal has-img" style="--img:url('images/sectors/residential.jpg')">
           <h3>Residential developments</h3><p>Estates, apartments and township reticulation.</p>
-          <span class="work-label">Typical work</span>
-          <ul class="tags"><li>Estate reticulation</li><li>Bulk metering</li><li>Home solar and batteries</li></ul>
         </div>
         <div class="sector reveal has-img" style="--img:url('images/sectors/industrial.jpg')">
           <h3>Industrial and logistics</h3><p>Factories, warehouses and process plants.</p>
-          <span class="work-label">Typical work</span>
-          <ul class="tags"><li>MV supply and substations</li><li>Motor control centres</li><li>Power factor correction</li></ul>
         </div>
         <div class="sector reveal has-img" style="--img:url('images/sectors/public.jpg')">
           <h3>Public and institutional</h3><p>Schools, clinics and municipal facilities.</p>
-          <span class="work-label">Typical work</span>
-          <ul class="tags"><li>Essential power supplies</li><li>Standby generators</li><li>Compliance audits</li></ul>
         </div>
         <div class="sector reveal has-img" style="--img:url('images/sectors/energy.webp')">
           <h3>Energy and utilities</h3><p>Solar farms, embedded generation and substations.</p>
-          <span class="work-label">Typical work</span>
-          <ul class="tags"><li>Solar PV design</li><li>Grid-connection applications</li><li>Substation design</li></ul>
         </div>
         <div class="sector reveal has-img" style="--img:url('images/sectors/agriculture.webp')">
           <h3>Agriculture</h3><p>Pumping, irrigation and off-grid farm supply.</p>
-          <span class="work-label">Typical work</span>
-          <ul class="tags"><li>Pump and irrigation supplies</li><li>Off-grid solar</li><li>Farm reticulation</li></ul>
         </div>
       </div>
     </div>
