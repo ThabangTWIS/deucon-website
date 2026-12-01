@@ -1,6 +1,6 @@
 # Deucon website
 
-The website for **Deucon (Pty) Ltd**, electrical engineering consultants based in Durban, working across KwaZulu-Natal.
+The website for **Deucon (Pty) Ltd**, electrical engineering consultants based in Durban, working across South Africa.
 
 Plain HTML, CSS and a little JavaScript. There is no build step, no database and nothing to install.
 
