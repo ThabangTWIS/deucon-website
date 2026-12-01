@@ -8,7 +8,8 @@ Plain HTML, CSS and a little JavaScript. There is no build step, no database and
 
 | Path | What it is |
 |---|---|
-| `index.html` | The homepage |
+| `index.html` | TEMPORARY "Coming really soon" page, shown at deucon.co.za until Gavin approves the full site |
+| `preview.html` | The full homepage, kept at `/preview` (hidden from search engines) while the coming soon page is live |
 | `insights/` | Blog index, articles and the shared `insights.css`. Hidden for now: unlinked from the site and marked noindex (see the comment above the Insights section in `index.html` to bring it back) |
 | `projects/template/` | Project one-pager template (not linked, hidden from search engines) |
 | `privacy/` | Privacy notice (POPIA), including cookies and the visit counter |
@@ -37,6 +38,8 @@ These rules are also written at the top of `index.html`.
 
 ## To do
 
+- [ ] **Swap the coming soon page for the full site** once Gavin approves it (and the brand identity board is worked in): delete `index.html`, rename `preview.html` to `index.html`, remove the `robots` line from it, and update the links in `privacy/`, `terms/` if needed.
+- [ ] **Work in Gavin's brand identity board** (hidden cross concept): final logo files, palette, typography.
 - [ ] **Company profile download.** A one-page PDF capability statement for tenders (services, experience, contact). Build a download link into the site once the profile is ready.
 - [x] **Services flow diagram.** Done: the Services section is now an interactive diagram from the grid to the building. Its wording (title, summary, examples, form option) lives in the `ZONES` object in the last script of `index.html`. Later: link zones to project write-ups once they exist.
 - [ ] **Final logo.** Swap the final files into `brand/logo/` (same filenames) once Gavin picks from the 3 to 4 concepts, including the simplified "D" mark. The leadership tile shows the logo, not a photo, at Gavin's request.
