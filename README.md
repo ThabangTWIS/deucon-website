@@ -39,11 +39,11 @@ These rules are also written at the top of `index.html`.
 ## To do
 
 - [ ] **Swap the coming soon page for the full site** once Gavin approves it (and the brand identity board is worked in): delete `index.html`, rename `preview.html` to `index.html`, remove the `robots` line from it, and update the links in `privacy/`, `terms/` if needed.
-- [ ] **Work in Gavin's brand identity board** (hidden cross concept): final logo files, palette, typography.
+- [x] **Work in Gavin's brand identity board** (hidden cross concept): done, final logo files are in the site.
 - [ ] **Company profile download.** A one-page PDF capability statement for tenders (services, experience, contact). Build a download link into the site once the profile is ready.
 - [x] **Services flow diagram.** Done: the Services section is now an interactive diagram from the grid to the building. Its wording (title, summary, examples, form option) lives in the `ZONES` object in the last script of `index.html`. Later: link zones to project write-ups once they exist.
 - [x] **Final logo.** Done: the Hidden Cross logo is in `brand/logo/`. Full lockups (`deucon-logo-on-dark`, `deucon-logo-tagline-on-dark`) are used on the coming soon header and the leadership tile; the small nav and footer spots use the symbol alone (`deucon-symbol`); favicon and app icons are the symbol on a dark tile. `deucon-logo` and `deucon-logo-tagline` are the versions for light backgrounds. The lockups use the wider symbol-to-wordmark spacing from `Deucon_D_Wordmark_and_Tagline_Spaced.svg` (Drive, SMMA > Deucon). The leadership tile shows the logo, not a photo, at Gavin's request.
-- [ ] **Gavin's CV.** Refine the services list, his background and the "Service needed" options in the form.
+- [x] **Gavin's CV.** Done: services list, background and the "Service needed" options (now the same 16 services as the Services section).
 - [ ] **First project write-up.** Copy `projects/template/`, fill it in with the client's permission, and add its card to the Projects section.
 - [ ] **Real project photos.** Replace stock sector photos as work is completed (drone photos are an option).
 - [ ] **Show the visit counter** once it passes about 100 visits (see above).
