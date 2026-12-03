@@ -970,13 +970,31 @@
           </div>
           <label>Service needed
             <select name="service">
-              <option>Building services design</option>
-              <option>Power distribution and MV/LV</option>
-              <option>Renewable and backup power</option>
-              <option>Compliance and inspections</option>
-              <option>Energy efficiency</option>
-              <option>Project and contract management</option>
               <option>Not sure yet</option>
+              <optgroup label="Power and networks">
+                <option>Utility supply</option>
+                <option>Overhead lines</option>
+                <option>Substations</option>
+                <option>MV and LV networks</option>
+              </optgroup>
+              <optgroup label="Renewable and backup">
+                <option>Solar PV and batteries</option>
+                <option>Standby generators</option>
+              </optgroup>
+              <optgroup label="Buildings and facilities">
+                <option>Healthcare</option>
+                <option>Education</option>
+                <option>Commercial</option>
+                <option>Residential and mixed use</option>
+                <option>Industrial</option>
+                <option>Water and pumping</option>
+                <option>Street and area lighting</option>
+              </optgroup>
+              <optgroup label="Studies and compliance">
+                <option>Studies and master plans</option>
+                <option>Surveys, audits and investigations</option>
+                <option>Maintenance contracts</option>
+              </optgroup>
             </select>
           </label>
           <label>Project details<textarea name="message" placeholder="Location, size, timeline and anything else we should know"></textarea></label>
@@ -1128,37 +1146,37 @@
   // "service" preselects the enquiry form's "Service needed" option when the visitor clicks "Discuss a project like this".
   const ZONES = {
     utility:     { t: 'Utility supply', s: 'Bulk supply applications and increases to a site’s notified maximum demand, with Eskom or the municipality.',
-                   p: ['Feasibility study to raise a mine substation’s demand from 100 to 140 MVA (Eskom)', 'Site inspection and recommendations to raise a 630 kVA supply to 1,600 kVA'], service: 'Power distribution and MV/LV' },
+                   p: ['Feasibility study to raise a mine substation’s demand from 100 to 140 MVA (Eskom)', 'Site inspection and recommendations to raise a 630 kVA supply to 1,600 kVA'], service: 'Utility supply' },
     ohl:         { t: 'Overhead lines', s: 'Design of medium- and high-voltage overhead lines, modelled in PLS-CADD.',
-                   p: ['New 22 kV overhead line to two sugar estate pump stations', 'Overhead line design and simulation in PLS-CADD and PLS-Pole'], service: 'Power distribution and MV/LV' },
+                   p: ['New 22 kV overhead line to two sugar estate pump stations', 'Overhead line design and simulation in PLS-CADD and PLS-Pole'], service: 'Overhead lines' },
     substation:  { t: 'Substations', s: 'New substations, upgrades and refurbishments, including protection and earthing.',
-                   p: ['Construction and rebuild of a 132 kV substation (R44m)', 'Refurbishment of an 88/11 kV substation', 'Substation earth mat and lightning protection testing'], service: 'Power distribution and MV/LV' },
+                   p: ['Construction and rebuild of a 132 kV substation (R44m)', 'Refurbishment of an 88/11 kV substation', 'Substation earth mat and lightning protection testing'], service: 'Substations' },
     mvlv:        { t: 'MV and LV networks', s: 'Reticulation for developments, estates and townships, from mini-substations to the last connection.',
-                   p: ['Electrification of 2,000 rural connections', 'Bulk reticulation for a R90m land development', 'Network master plans for municipalities and Nampower'], service: 'Power distribution and MV/LV' },
+                   p: ['Electrification of 2,000 rural connections', 'Bulk reticulation for a R90m land development', 'Network master plans for municipalities and Nampower'], service: 'MV and LV networks' },
     solar:       { t: 'Solar PV and batteries', s: 'Grid-tied and hybrid solar PV with battery storage, including municipal registration.',
-                   p: ['1 MWp grid-tied rooftop system for a shopping centre', '273 kWp hybrid carport system with an 824 kWh battery', '63 kWp warehouse system with a 160 kWh battery'], service: 'Renewable and backup power' },
+                   p: ['1 MWp grid-tied rooftop system for a shopping centre', '273 kWp hybrid carport system with an 824 kWh battery', '63 kWp warehouse system with a 160 kWh battery'], service: 'Solar PV and batteries' },
     generators:  { t: 'Standby generators', s: 'Generator sizing, changeover and integration, from small gatehouses to pump stations.',
-                   p: ['2,500 kVA generator to run a bulk water transfer pump station', 'Two 800 kVA generators for a mixed-use development', '600 kVA and 800 kVA generators for a regional hospital'], service: 'Renewable and backup power' },
+                   p: ['2,500 kVA generator to run a bulk water transfer pump station', 'Two 800 kVA generators for a mixed-use development', '600 kVA and 800 kVA generators for a regional hospital'], service: 'Standby generators' },
     healthcare:  { t: 'Healthcare', s: 'Hospitals and clinics, where power cannot fail: essential supplies, theatres, ICUs and backup.',
-                   p: ['New theatre complex, ICU and wards at a regional hospital (R63m)', 'New children’s hospital building (R39m)', 'Clinics, staff housing and a three-year hospital maintenance contract'], service: 'Building services design' },
+                   p: ['New theatre complex, ICU and wards at a regional hospital (R63m)', 'New children’s hospital building (R39m)', 'Clinics, staff housing and a three-year hospital maintenance contract'], service: 'Healthcare' },
     education:   { t: 'Education', s: 'New schools, upgrades and repairs, mostly for the provincial Department of Public Works.',
-                   p: ['Upgrades and additions at two high schools (R12m and R9m)', 'New classrooms, admin blocks and media centres at about 10 schools', 'Repairs and renovations at an agricultural college'], service: 'Building services design' },
+                   p: ['Upgrades and additions at two high schools (R12m and R9m)', 'New classrooms, admin blocks and media centres at about 10 schools', 'Repairs and renovations at an agricultural college'], service: 'Education' },
     commercial:  { t: 'Commercial', s: 'Office blocks, tenant fit-outs and retail, from design to close-out.',
-                   p: ['Office block development at a La Lucia shopping centre', 'Tenant fit-outs in Umhlanga towers and mixed-use buildings', 'Vehicle distribution facility with a 400 kVA generator'], service: 'Building services design' },
+                   p: ['Office block development at a La Lucia shopping centre', 'Tenant fit-outs in Umhlanga towers and mixed-use buildings', 'Vehicle distribution facility with a 400 kVA generator'], service: 'Commercial' },
     residential: { t: 'Residential and mixed use', s: 'Apartment buildings, estates and clubhouses, including backup power for residents.',
-                   p: ['159-unit mixed-use development with basement parking', 'Estate apartments, clubhouse, sports centre and gatehouse', '50-unit apartment building'], service: 'Building services design' },
+                   p: ['159-unit mixed-use development with basement parking', 'Estate apartments, clubhouse, sports centre and gatehouse', '50-unit apartment building'], service: 'Residential and mixed use' },
     industrial:  { t: 'Industrial', s: 'Plants and process facilities: HV and MV reticulation, motor control centres and power distribution.',
-                   p: ['Feasibility design for a US$20m sugar mill expansion (25 motor control centres)', 'Sugar packaging facility upgrade (R13.6m)', 'Vertical calciner plant'], service: 'Building services design' },
+                   p: ['Feasibility design for a US$20m sugar mill expansion (25 motor control centres)', 'Sugar packaging facility upgrade (R13.6m)', 'Vertical calciner plant'], service: 'Industrial' },
     water:       { t: 'Water and pumping', s: 'Treatment works and pump stations, where supply and backup must be dependable.',
-                   p: ['11 kV switchgear and cable for a water treatment plant’s emergency supply', 'Electrical contract for a clear water works station', 'Cable damage investigation at a water treatment works'], service: 'Building services design' },
+                   p: ['11 kV switchgear and cable for a water treatment plant’s emergency supply', 'Electrical contract for a clear water works station', 'Cable damage investigation at a water treatment works'], service: 'Water and pumping' },
     lighting:    { t: 'Street and area lighting', s: 'Street lighting, high masts and transport corridors.',
-                   p: ['N3 highway lighting maintenance contract', 'Bus rapid transit lighting in Pietermaritzburg', 'High mast lighting for housing developments'], service: 'Building services design' },
+                   p: ['N3 highway lighting maintenance contract', 'Bus rapid transit lighting in Pietermaritzburg', 'High mast lighting for housing developments'], service: 'Street and area lighting' },
     studies:     { t: 'Studies and master plans', s: 'Network development plans, feasibility studies, load flow and fault level studies.',
-                   p: ['10-year network development plan for an 88 kV network (Eskom)', 'Municipal distribution master plans', 'Rural electrification master plan for 33, 22 and 11 kV networks'], service: 'Power distribution and MV/LV' },
+                   p: ['10-year network development plan for an 88 kV network (Eskom)', 'Municipal distribution master plans', 'Rural electrification master plan for 33, 22 and 11 kV networks'], service: 'Studies and master plans' },
     surveys:     { t: 'Surveys, audits and investigations', s: 'Independent inspections, compliance audits and fault investigations.',
-                   p: ['Fire cause investigation of a hospital’s main LV panel', 'Lightning protection audit of a city’s substations', 'Audit of a resort’s electrical installation'], service: 'Compliance and inspections' },
+                   p: ['Fire cause investigation of a hospital’s main LV panel', 'Lightning protection audit of a city’s substations', 'Audit of a resort’s electrical installation'], service: 'Surveys, audits and investigations' },
     maintenance: { t: 'Maintenance contracts', s: 'Planned maintenance contracts for critical facilities.',
-                   p: ['Three-year electrical maintenance contract for a regional hospital', 'Clinic maintenance and repairs'], service: 'Compliance and inspections' }
+                   p: ['Three-year electrical maintenance contract for a regional hospital', 'Clinic maintenance and repairs'], service: 'Maintenance contracts' }
   };
 
   document.getElementById('flow').classList.add('js-ready');
