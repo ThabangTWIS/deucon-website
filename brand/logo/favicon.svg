@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img"><title>Deucon</title><defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 -15.5 211 211" role="img"><title>Deucon</title><defs>
     <linearGradient id="burgundy" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#8A1018"/>
       <stop offset="0.55" stop-color="#671204"/>
@@ -9,7 +9,7 @@
       <stop offset="0.55" stop-color="#6E6E6E"/>
       <stop offset="1" stop-color="#555555"/>
     </linearGradient>
-  </defs><rect width="64" height="64" rx="14" fill="#121212"/><g transform="translate(7.83 12.14) scale(0.2207)"><path d="M8 7
+  </defs><path d="M8 7
            H126
            C170 7 202 34 207 75
            C211 108 199 132 179 148
@@ -43,4 +43,4 @@
            H8
            V62
            H82 Z"
-        fill="#FFFFFF"/></g></svg>
+        fill="#FFFFFF"/></svg>
