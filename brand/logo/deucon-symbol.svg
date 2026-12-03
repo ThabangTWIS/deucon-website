@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 3 211 174" role="img"><title>Deucon</title><defs>
+    <linearGradient id="burgundy" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8A1018"/>
+      <stop offset="0.55" stop-color="#671204"/>
+      <stop offset="1" stop-color="#4F0D08"/>
+    </linearGradient>
+    <linearGradient id="grey" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#858585"/>
+      <stop offset="0.55" stop-color="#6E6E6E"/>
+      <stop offset="1" stop-color="#555555"/>
+    </linearGradient>
+  </defs><path d="M8 7
+           H126
+           C170 7 202 34 207 75
+           C211 108 199 132 179 148
+           C185 130 186 111 178 96
+           C166 73 146 62 119 62
+           H8 Z"
+        fill="url(#burgundy)"/>
+
+  
+  <path d="M8 62
+           H119
+           C151 62 176 77 188 103
+           C199 127 188 151 168 163
+           C157 170 145 173 128 173
+           H8 Z"
+        fill="url(#grey)"/>
+
+  
+  <path d="M82 29
+           H101
+           V62
+           H119
+           C151 62 176 77 188 103
+           C199 127 188 151 168 163
+           C181 146 185 127 176 108
+           C165 84 146 76 119 76
+           H101
+           V173
+           H82
+           V76
+           H8
+           V62
+           H82 Z"
+        fill="#FFFFFF"/></svg>

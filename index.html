@@ -51,7 +51,7 @@
   @keyframes turn { to { transform: rotate(360deg); } }
 
   header { padding: 32px 0 0; position: relative; z-index: 1; }
-  .wordmark { display: block; font-family: var(--head); font-weight: 800; font-size: 30px; line-height: 1; letter-spacing: .06em; color: var(--cream); }
+  .wordmark { display: block; height: 96px; width: auto; }
 
   main { flex: 1; display: flex; align-items: center; position: relative; z-index: 1; padding: 56px 0; }
   .eyebrow { display: inline-flex; align-items: center; gap: 12px; font-family: var(--head); font-size: 12px; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; color: var(--red-tint); }
@@ -87,7 +87,7 @@
   @media (max-width: 640px) {
     .wrap { width: min(1160px, 100% - 32px); }
     .reticle { width: 560px; height: 560px; margin-top: -280px; right: -300px; opacity: .45; }
-    .wordmark { font-size: 26px; }
+    .wordmark { height: 80px; }
     .btn { width: 100%; justify-content: center; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -115,7 +115,7 @@
 
 <header>
   <div class="wrap">
-    <span class="wordmark">DEUCON</span>
+    <img class="wordmark" src="brand/logo/deucon-logo-on-dark.svg" alt="Deucon" width="140" height="96">
   </div>
 </header>
 

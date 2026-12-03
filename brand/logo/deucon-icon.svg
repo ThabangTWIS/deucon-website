@@ -1,1 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><title>Deucon</title><rect width="512" height="512" rx="112.64" fill="#671204"/><g transform="translate(122.26 364.61) scale(3.10303)"><mask id="k7" maskUnits="userSpaceOnUse" x="-1000" y="-1000" width="3000" height="3000"><rect x="-1000" y="-1000" width="3000" height="3000" fill="#fff"/><path d="M7.72 18.10 L93.36 -74.30 L78.48 -88.10 L-7.16 4.30 Z" fill="#000"/></mask><path d="M40.10 0L7 0L7-70L40.10-70Q51.70-70 60.50-65.70Q69.30-61.40 74.25-53.60Q79.20-45.80 79.20-35L79.20-35Q79.20-24.30 74.25-16.45Q69.30-8.60 60.50-4.30Q51.70 0 40.10 0L40.10 0ZM26.80-54.20L26.80-15.80L39.30-15.80Q45.30-15.80 49.75-18.05Q54.20-20.30 56.70-24.65Q59.20-29 59.20-35L59.20-35Q59.20-41.10 56.70-45.40Q54.20-49.70 49.75-51.95Q45.30-54.20 39.30-54.20L39.30-54.20L26.80-54.20Z" fill="#efe7d8" mask="url(#k7)"/><path d="M4.13 14.77 L89.77 -77.63 L82.07 -84.77 L-3.57 7.63 Z" fill="#efe7d8"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img"><title>Deucon</title><defs>
+    <linearGradient id="burgundy" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8A1018"/>
+      <stop offset="0.55" stop-color="#671204"/>
+      <stop offset="1" stop-color="#4F0D08"/>
+    </linearGradient>
+    <linearGradient id="grey" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#858585"/>
+      <stop offset="0.55" stop-color="#6E6E6E"/>
+      <stop offset="1" stop-color="#555555"/>
+    </linearGradient>
+  </defs><rect width="512" height="512" rx="112.64" fill="#121212"/><g transform="translate(84.77 115.26) scale(1.5637)"><path d="M8 7
+           H126
+           C170 7 202 34 207 75
+           C211 108 199 132 179 148
+           C185 130 186 111 178 96
+           C166 73 146 62 119 62
+           H8 Z"
+        fill="url(#burgundy)"/>
+
+  
+  <path d="M8 62
+           H119
+           C151 62 176 77 188 103
+           C199 127 188 151 168 163
+           C157 170 145 173 128 173
+           H8 Z"
+        fill="url(#grey)"/>
+
+  
+  <path d="M82 29
+           H101
+           V62
+           H119
+           C151 62 176 77 188 103
+           C199 127 188 151 168 163
+           C181 146 185 127 176 108
+           C165 84 146 76 119 76
+           H101
+           V173
+           H82
+           V76
+           H8
+           V62
+           H82 Z"
+        fill="#FFFFFF"/></g></svg>

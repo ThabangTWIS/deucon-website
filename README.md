@@ -42,7 +42,7 @@ These rules are also written at the top of `index.html`.
 - [ ] **Work in Gavin's brand identity board** (hidden cross concept): final logo files, palette, typography.
 - [ ] **Company profile download.** A one-page PDF capability statement for tenders (services, experience, contact). Build a download link into the site once the profile is ready.
 - [x] **Services flow diagram.** Done: the Services section is now an interactive diagram from the grid to the building. Its wording (title, summary, examples, form option) lives in the `ZONES` object in the last script of `index.html`. Later: link zones to project write-ups once they exist.
-- [ ] **Final logo.** Swap the final files into `brand/logo/` (same filenames) once Gavin picks from the 3 to 4 concepts, including the simplified "D" mark. The leadership tile shows the logo, not a photo, at Gavin's request.
+- [x] **Final logo.** Done: the Hidden Cross logo is in `brand/logo/`. Full lockups (`deucon-logo-on-dark`, `deucon-logo-tagline-on-dark`) are used on the coming soon header and the leadership tile; the small nav and footer spots use the symbol alone (`deucon-symbol`); favicon and app icons are the symbol on a dark tile. `deucon-logo` and `deucon-logo-tagline` are the versions for light backgrounds. The leadership tile shows the logo, not a photo, at Gavin's request.
 - [ ] **Gavin's CV.** Refine the services list, his background and the "Service needed" options in the form.
 - [ ] **First project write-up.** Copy `projects/template/`, fill it in with the client's permission, and add its card to the Projects section.
 - [ ] **Real project photos.** Replace stock sector photos as work is completed (drone photos are an option).
