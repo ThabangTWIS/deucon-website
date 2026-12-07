@@ -37,7 +37,7 @@
      When Gavin approves the site: delete index.html, then rename this file to index.html and remove the robots line above. -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deucon | Aimed Vision | Electrical Engineering Consultants</title>
-<meta name="description" content="Deucon is an electrical engineering consultancy providing design, compliance and project management for building services, power distribution and renewable energy projects.">
+<meta name="description" content="Deucon is an electrical engineering consultancy providing design, compliance and project management for building services, electrical distribution and renewable energy projects.">
 <link rel="icon" href="brand/logo/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="brand/logo/favicon.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="brand/logo/apple-touch-icon.png">
@@ -114,6 +114,22 @@
   .nav .btn { padding: 10px 18px; font-size: 13px; }
   .menu-toggle { display: none; background: none; border: 0; color: var(--cream); padding: 8px; cursor: pointer; }
 
+  /* Front screen: the logo has the first screen to itself. The menu sits just below it
+     and sticks to the top once the visitor scrolls. */
+  .front {
+    position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 32px 24px 96px;
+    background: radial-gradient(700px 520px at 50% 38%, rgba(103,18,4,.28) 0%, transparent 70%), var(--bg);
+  }
+  .front-logo { display: block; width: auto; height: min(44vh, 330px); max-width: 86vw; }
+  .front h2 { margin: 34px 0 14px; font-size: clamp(15px, 2.1vw, 22px); font-weight: 600; letter-spacing: .26em; text-transform: uppercase; }
+  .front p { font-size: clamp(16px, 1.8vw, 20px); color: var(--muted-dark); }
+  .scroll-cue { position: absolute; left: 50%; bottom: 26px; width: 48px; height: 48px; margin-left: -24px; display: grid; place-items: center; color: var(--grey-text); border-radius: 50%; }
+  .scroll-cue:hover { color: var(--cream); }
+  .scroll-cue svg { animation: cue 2.4s ease-in-out infinite; }
+  @keyframes cue { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(5px); } }
+  @media (prefers-reduced-motion: reduce) { .scroll-cue svg { animation: none; } }
+
   /* Hero */
   .hero {
     position: relative; overflow: hidden;
@@ -162,7 +178,7 @@
   .value h3 { font-size: 17px; margin-bottom: 4px; }
   .value p { font-size: 15px; color: var(--muted-dark); }
 
-  /* Services: interactive flow diagram (from the grid to the building).
+  /* Services: interactive flow diagram (from the source to the building).
      Desktop: tiles are greyscale at rest; colour, motion and a lit power path on hover, focus or tap,
               with the info panel on the right (bottom of the screen on tablets).
      Phone:   tiles fade in, then light up while on screen; the full list of services follows. */
@@ -185,9 +201,8 @@
   .flow .layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; align-items: start; }
   /* Diagram: one 7-column grid for every row, so feeds drop straight onto the tiles below */
   .flow .diagram { position: relative; }
-  .flow .row-main, .flow .drops, .flow .stubs, .flow .row-loads { display: grid; grid-template-columns: repeat(7, 1fr); column-gap: var(--gap); }
+  .flow .feed-title, .flow .row-main, .flow .drops, .flow .stubs, .flow .row-loads { display: grid; grid-template-columns: repeat(7, 1fr); column-gap: var(--gap); }
   .flow .row-main { align-items: stretch; }
-  .flow .row-main > .gap-label { align-self: center; }
   .flow .seg, .flow .drop, .flow .bus, .flow .stub { background: var(--wire); position: relative; transition: background .3s ease, box-shadow .3s ease; }
   .flow .zone[data-step] { position: relative; overflow: visible; }
   .flow .zone[data-step] .seg { position: absolute; top: 50%; right: calc(-1 * var(--gap)); width: var(--gap); height: 3px; margin-top: -1.5px; border-radius: 2px; }
@@ -199,7 +214,7 @@
   .flow .bus-label { position: absolute; left: 0; bottom: 10px; font-family: var(--head); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--grey-text); white-space: nowrap; }
   .flow .stubs { height: 30px; }
   .flow .stub { justify-self: center; width: 3px; height: 100%; }
-  .flow .gap-label { font-family: var(--head); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--grey-text); text-align: center; line-height: 1.35; padding: 0 4px; }
+  .flow .feed-title span { grid-column: 5 / 8; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid var(--line-dark); font-family: var(--head); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--grey-text); text-align: center; }
   /* Lit path, with a pulse of current running along it */
   .flow .seg.on, .flow .bus.on { background: var(--wire-on) linear-gradient(90deg, transparent 0 40%, rgba(255,236,214,.95) 50%, transparent 60% 100%) no-repeat; background-size: 60px 100%; box-shadow: 0 0 10px rgba(194,45,29,.6); animation: pulse-x 1.1s linear infinite; }
   .flow .drop.on, .flow .stub.on { background: var(--wire-on) linear-gradient(180deg, transparent 0 40%, rgba(255,236,214,.95) 50%, transparent 60% 100%) no-repeat; background-size: 100% 26px; box-shadow: 0 0 10px rgba(194,45,29,.6); animation: pulse-y .9s linear infinite; }
@@ -299,7 +314,7 @@
     .flow .intro .touch { display: inline; }
     .flow .row-main, .flow .row-loads, .flow .band { display: grid; grid-template-columns: 1fr; row-gap: 22vh; }
     .flow .row-loads, .flow .band { margin-top: 22vh; }
-    .flow .row-main .seg, .flow .row-main .gap-label, .flow .drops, .flow .stubs, .flow .bus, .flow .band-title { display: none; }
+    .flow .row-main .seg, .flow .feed-title, .flow .drops, .flow .stubs, .flow .bus, .flow .band-title { display: none; }
     .flow .band { border: 0; padding: 0; }
     .flow .diagram .zone, .flow .band .zone { display: block; width: min(300px, 86%); justify-self: center; text-align: center; padding: 14px 12px; cursor: default; }
     .flow .band .zone .label { margin-top: 6px; }
@@ -509,6 +524,17 @@
 </head>
 <body>
 
+<!-- FRONT SCREEN -->
+<div class="front">
+  <img class="front-logo" src="brand/logo/deucon-front-logo.svg" alt="Deucon, Aimed Vision" width="440" height="322">
+  <h2>Electrical Engineering Consultants</h2>
+  <p>This is where your successful journey starts.</p>
+  <a class="scroll-cue" href="#site-header" aria-label="Scroll down">
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
+  </a>
+</div>
+<span id="site-header"></span>
+
 <header class="site">
   <div class="wrap nav" id="nav">
     <a href="#top" class="logo" aria-label="Deucon home">
@@ -546,7 +572,7 @@
     <div class="wrap hero-inner">
       <div>
         <span class="eyebrow">Aimed Vision</span>
-        <h1>Power systems designed <em>right</em>, from first sketch to final sign-off.</h1>
+        <h1>Electrical systems designed <em>right</em>, from first sketch to final sign-off.</h1>
         <p class="lead">Deucon provides independent electrical engineering design, compliance and project management for buildings, industry and energy projects, led by a professional electrical engineer with <span data-years></span> years of experience.</p>
         <div class="hero-ctas">
           <a href="#contact" class="btn btn-primary">Discuss your project
@@ -584,12 +610,12 @@
             <text x="80" y="154">DB-A</text>
             <text x="160" y="154">DB-B</text>
             <text x="240" y="154">PV</text>
-            <text x="80" y="226">Lighting</text>
-            <text x="160" y="226">Power</text>
+            <text x="80" y="226">Building A</text>
+            <text x="160" y="226">Building B</text>
             <text x="240" y="226">Solar + BESS</text>
           </g>
         </svg>
-        <div class="caption">FROM SUPPLY POINT TO FINAL CIRCUIT</div>
+        <div class="caption">FROM THE SOURCE TO YOUR BUILDING</div>
       </div>
     </div>
   </section>
@@ -609,7 +635,7 @@
       <div>
         <div class="section-head reveal" style="margin-bottom:28px">
           <span class="eyebrow">About Deucon</span>
-          <h2>A focused consultancy built on hands-on engineering.</h2>
+          <h2>A focused consultancy established on experienced hands-on engineering.</h2>
         </div>
         <div class="body reveal">
           <p>Deucon was founded by Gavin Meyer to give clients direct access to experienced electrical engineering, without the layers of a large firm. We work alongside architects, developers and contractors on electrical installations that are safe and built to last.</p>
@@ -638,11 +664,12 @@
     <div class="wrap flow" id="flow">
       <div class="section-head reveal">
         <span class="eyebrow">Services</span>
-        <h2>From the grid to your building.</h2>
+        <h2>From the source to your building.</h2>
       </div>
-      <p class="intro reveal"><span class="desk">Hover over any part of the network to see where Deucon works on it, with examples from Gavin Meyer's <span data-years></span> years of projects.</span><span class="touch">Scroll through the network from the grid to your building, then read where Deucon works on each part, with examples from Gavin Meyer's <span data-years></span> years of projects.</span> Design, tender documents, site supervision and close-out, for a single stage or the whole project.</p>
+      <p class="intro reveal"><span class="desk">Hover over any part of the network to see where Deucon works on it, with examples from Gavin Meyer's <span data-years></span> years of projects.</span><span class="touch">Scroll through the network from the source to your building, then read where Deucon works on each part, with examples from Gavin Meyer's <span data-years></span> years of projects.</span> Design, tender documents, site supervision and close-out, for a single stage or the whole project.</p>
       <div class="layout">
         <div class="diagram" id="diagram">
+          <div class="feed-title"><span>Backup and renewables</span></div>
           <div class="row-main">
             <button class="zone" data-zone="utility" data-step="1"><svg viewBox="0 0 160 110" aria-hidden="true">
               <rect x="0" y="96" width="160" height="14" fill="#5f8a4e"/>
@@ -676,7 +703,17 @@
               <g stroke="#c22d1d" stroke-width="3" fill="none" stroke-linecap="round" class="flow"><path d="M76 76v18H8M76 94h76"/></g>
               <g fill="#efe7d8" class="glow"><circle cx="8" cy="94" r="3"/><circle cx="152" cy="94" r="3"/></g>
             </svg><span class="label">MV and LV networks</span></button>
-            <div class="gap-label">Backup and<br>renewables</div>
+            <button class="zone" data-zone="ups" data-feed="ups"><svg viewBox="0 0 160 110" aria-hidden="true">
+              <rect x="0" y="96" width="160" height="14" fill="#7d7468"/>
+              <rect x="22" y="18" width="62" height="78" rx="5" fill="#3c6e96"/>
+              <rect x="31" y="27" width="44" height="18" rx="2" fill="#efe7d8"/>
+              <path class="flash" d="M55 29l-7 8h6l-2 7 8-9h-6l2-6z" fill="#f2b544"/>
+              <g fill="#2a2a2a"><rect x="31" y="53" width="44" height="8" rx="1"/><rect x="31" y="66" width="44" height="8" rx="1"/><rect x="31" y="79" width="44" height="8" rx="1"/></g>
+              <g fill="#5f8a4e"><rect class="charge" x="31" y="53" width="44" height="8" rx="1"/><rect class="charge" x="31" y="66" width="44" height="8" rx="1"/><rect class="charge" x="31" y="79" width="44" height="8" rx="1"/></g>
+              <path class="flow" d="M84 74h24v-8" fill="none" stroke="#f2b544" stroke-width="3" stroke-linecap="round"/>
+              <rect x="96" y="34" width="48" height="32" rx="3" fill="#efe7d8"/><rect class="glow" x="101" y="39" width="38" height="22" fill="#6fa8c9"/>
+              <path d="M120 66v22M106 92h28" stroke="#8a8f94" stroke-width="4" stroke-linecap="round" fill="none"/>
+            </svg><span class="label">UPS</span></button>
             <button class="zone" data-zone="solar" data-feed="solar"><svg viewBox="0 0 160 110" aria-hidden="true">
               <g class="spin"><circle cx="128" cy="22" r="11" fill="#f2b544"/><g stroke="#f2b544" stroke-width="2" stroke-linecap="round"><path d="M128 4v5M128 35v5M110 22h5M141 22h5M115 9l3 3M138 32l3 3M115 35l3-3M138 12l3-3"/></g></g>
               <path d="M14 82 40 46h66L84 82z" fill="#2f5d86"/>
@@ -695,7 +732,7 @@
             </svg><span class="label">Standby generators</span></button>
           </div>
     
-          <div class="drops"><span></span><span></span><span></span><span class="drop" data-drop="mv"></span><span></span><span class="drop" data-drop="solar"></span><span class="drop" data-drop="gen"></span></div>
+          <div class="drops"><span></span><span></span><span></span><span class="drop" data-drop="mv"></span><span class="drop" data-drop="ups"></span><span class="drop" data-drop="solar"></span><span class="drop" data-drop="gen"></span></div>
           <div class="bus" id="bus"><span class="bus-label">MV and LV supply to buildings</span></div>
           <div class="stubs"><span class="stub"></span><span class="stub"></span><span class="stub"></span><span class="stub"></span><span class="stub"></span><span class="stub"></span><span class="stub"></span></div>
     
@@ -925,7 +962,7 @@
   <section id="humankind" class="humankind">
     <div class="wrap">
       <div class="section-head reveal" style="margin-bottom:0">
-        <span class="eyebrow">Our thought for this month</span>
+        <span class="eyebrow">Food for thought</span>
         <h2>Humankind. Be both.</h2>
       </div>
     </div>
@@ -972,13 +1009,14 @@
           <label>Service needed
             <select name="service">
               <option>Not sure yet</option>
-              <optgroup label="Power and networks">
+              <optgroup label="Electrical networks">
                 <option>Utility supply</option>
                 <option>Overhead lines</option>
                 <option>Substations</option>
                 <option>MV and LV networks</option>
               </optgroup>
               <optgroup label="Renewable and backup">
+                <option>UPS</option>
                 <option>Solar PV and batteries</option>
                 <option>Standby generators</option>
               </optgroup>
@@ -1154,6 +1192,8 @@
                    p: ['Construction and rebuild of a 132 kV substation (R44m)', 'Refurbishment of an 88/11 kV substation', 'Substation earth mat and lightning protection testing'], service: 'Substations' },
     mvlv:        { t: 'MV and LV networks', s: 'Reticulation for developments, estates and townships, from mini-substations to the last connection.',
                    p: ['Electrification of 2,000 rural connections', 'Bulk reticulation for a R90m land development', 'Network master plans for municipalities and Nampower'], service: 'MV and LV networks' },
+    ups:         { t: 'UPS', s: 'Uninterruptible power supplies that keep critical equipment running until the generator or grid takes over.',
+                   p: [], service: 'UPS' },   // add examples from Gavin's projects here when he supplies them
     solar:       { t: 'Solar PV and batteries', s: 'Grid-tied and hybrid solar PV with battery storage, including municipal registration.',
                    p: ['1 MWp grid-tied rooftop system for a shopping centre', '273 kWp hybrid carport system with an 824 kWh battery', '63 kWp warehouse system with a 160 kWh battery'], service: 'Solar PV and batteries' },
     generators:  { t: 'Standby generators', s: 'Generator sizing, changeover and integration, from small gatehouses to pump stations.',
@@ -1201,6 +1241,8 @@
   const lightMain = upTo => segs.forEach((s, i) => s.classList.toggle('on', i + 1 < upTo));
   const feedsOn = () => { Object.values(drops).forEach(x => x.classList.add('on')); bus.classList.add('on'); };
 
+  const examples = d => d.p.length ? `<div class="ex">Examples from Gavin's projects</div><ul class="examples">${d.p.map(x => `<li>${x}</li>`).join('')}</ul>` : '';
+
   function show(el) {
     if (current === el) return;
     current = el;
@@ -1209,11 +1251,11 @@
     const d = el.dataset;
     if (d.step) lightMain(+d.step);
     if (d.feed) { drops[d.feed].classList.add('on'); bus.classList.add('on'); stubs.forEach(s => s.classList.add('on')); }
-    if (d.load) { lightMain(5); feedsOn(); stubs[+d.load].classList.add('on'); }   // grid, solar and generators all feed the building
+    if (d.load) { lightMain(5); feedsOn(); stubs[+d.load].classList.add('on'); }   // grid, UPS, solar and generators all feed the building
     if (d.all)  { lightMain(5); feedsOn(); stubs.forEach(s => s.classList.add('on')); }
     const z = ZONES[d.zone];
     detail.innerHTML = `<div class="detail-body"><div class="art zone active" style="pointer-events:none;border:0;background:none;padding:0;box-shadow:none;transform:none">${el.querySelector('svg').outerHTML}</div>
-      <h2>${z.t}</h2><p>${z.s}</p><div class="ex">Examples from Gavin's projects</div><ul class="examples">${z.p.map(x => `<li>${x}</li>`).join('')}</ul>
+      <h2>${z.t}</h2><p>${z.s}</p>${examples(z)}
       <a class="link" href="#contact" data-service="${z.service}">Discuss a project like this &rarr;</a></div>`;
   }
   function reset() { current = null; clear(); zones.forEach(z => z.classList.remove('active')); detail.innerHTML = intro; }
@@ -1238,8 +1280,7 @@
     entry.className = 'service-entry';
     entry.id = 'svc-' + key;
     entry.innerHTML = `<div class="art">${z.querySelector('svg').outerHTML}</div>
-      <div><h3>${d.t}</h3><p>${d.s}</p><div class="ex">Examples from Gavin's projects</div>
-      <ul class="examples">${d.p.map(x => `<li>${x}</li>`).join('')}</ul><a class="link" href="#contact" data-service="${d.service}">Discuss a project like this &rarr;</a></div>`;
+      <div><h3>${d.t}</h3><p>${d.s}</p>${examples(d)}<a class="link" href="#contact" data-service="${d.service}">Discuss a project like this &rarr;</a></div>`;
     list.appendChild(entry);
   });
 
