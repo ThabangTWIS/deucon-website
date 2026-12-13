@@ -299,6 +299,9 @@
   .flow .service-entry .art svg { width: 100%; height: auto; display: block; overflow: visible; }
   .flow .service-entry h3 { font-family: var(--head); color: var(--cream); font-size: 18px; margin: 0 0 6px; line-height: 1.25; }
   .flow .service-entry p { margin: 0 0 10px; font-size: 15px; }
+  /* Phone: each tile's description, examples and link sit under it (built by the script). Desktop ignores the wrapper. */
+  .flow .zone-cell { display: contents; }
+  .flow .zone-more { display: none; }
   /* Tablet: stack; the panel sits at the bottom of the screen */
   @media (max-width: 1120px) {
     .flow .layout { grid-template-columns: 1fr; }
@@ -323,6 +326,13 @@
     .flow.js-ready .diagram .zone { opacity: 0; transform: translateY(24px) scale(.96); transition: opacity .45s ease, transform .45s ease, border-color .3s ease, background .3s ease; }
     .flow.js-ready .diagram .zone.in { opacity: 1; transform: none; }
     .flow .zone:hover, .flow .zone.active { transform: none; }
+    .flow .zone-cell { display: block; width: min(300px, 86%); justify-self: center; }
+    .flow .zone-cell .zone { width: 100%; }
+    .flow .zone-more { display: block; margin-top: 16px; text-align: left; }
+    .flow .zone-more p { margin: 0 0 12px; font-size: 15px; }
+    .flow .zone-more .link { margin-top: 12px; }
+    .flow.js-ready .zone-more { opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity .45s ease, transform .45s ease, visibility 0s linear .45s; }
+    .flow.js-ready .zone.in + .zone-more { opacity: 1; visibility: visible; transform: none; transition: opacity .45s ease .1s, transform .45s ease .1s, visibility 0s; }
   }
   @media (max-width: 560px) {
     .flow .service-entry { grid-template-columns: 70px 1fr; }
@@ -330,7 +340,7 @@
   @media (prefers-reduced-motion: reduce) {
     .flow *, .flow *::before, .flow *::after { animation: none !important; transition: none !important; }
     .flow .zone:hover, .flow .zone.active { transform: none; }
-    .flow.js-ready .diagram .zone { opacity: 1 !important; transform: none !important; }
+    .flow.js-ready .diagram .zone, .flow.js-ready .zone-more { opacity: 1 !important; visibility: visible !important; transform: none !important; }
   }
 
   /* Sectors */
@@ -1224,6 +1234,19 @@
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   let current = null, hoverTimer = 0;
 
+  const examples = d => d.p.length ? `<div class="ex">Examples from Gavin's projects</div><ul class="examples">${d.p.map(x => `<li>${x}</li>`).join('')}</ul>` : '';
+
+  // ---------- Phone: each tile's description, examples and link sit under it ----------
+  // A link cannot go inside the tile's <button>, so both go in a wrapper (display: contents on desktop).
+  zones.forEach(z => {
+    const d = ZONES[z.dataset.zone];
+    const cell = document.createElement('div');
+    cell.className = 'zone-cell';
+    z.before(cell);
+    cell.appendChild(z);
+    cell.insertAdjacentHTML('beforeend', `<div class="zone-more"><p>${d.s}</p>${examples(d)}<a class="link" href="#contact" data-service="${d.service}">Discuss a project like this &rarr;</a></div>`);
+  });
+
   // ---------- Desktop and tablet: hover, focus or tap shows a zone ----------
   function clear() {
     segs.forEach(s => s.classList.remove('on'));
@@ -1232,8 +1255,6 @@
   }
   const lightMain = upTo => segs.forEach((s, i) => s.classList.toggle('on', i + 1 < upTo));
   const feedsOn = () => { Object.values(drops).forEach(x => x.classList.add('on')); bus.classList.add('on'); };
-
-  const examples = d => d.p.length ? `<div class="ex">Examples from Gavin's projects</div><ul class="examples">${d.p.map(x => `<li>${x}</li>`).join('')}</ul>` : '';
 
   function show(el) {
     if (current === el) return;
