@@ -15,6 +15,7 @@ Plain HTML, CSS and a little JavaScript. There is no build step, no database and
 | `privacy/` | Privacy notice (POPIA), including cookies and the visit counter |
 | `terms/` | Terms of use (draft for Gavin to review; company name, registration number and address still to add) |
 | `assets/visits.js` | Lead tracker link and the silent visit counter, loaded on every page |
+| `apps-script/Code.gs` | Copy of the Google Apps Script behind the Deucon Leads sheet (form, alerts, visit counter). Email addresses are placeholders; the real script lives in the sheet's Apps Script |
 | `brand/logo/` | Logo files (SVG and PNG), favicon and social profile picture |
 | `images/` | Sector and article photos |
 
