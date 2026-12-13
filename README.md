@@ -48,7 +48,7 @@ These rules are also written at the top of `index.html`.
 - [ ] **Real project photos.** Replace stock sector photos as work is completed (drone photos are an option).
 - [ ] **Show the visit counter** once it passes about 100 visits (see above).
 - [ ] **Go live on deucon.co.za.** Needs technical admin access from Bowman/Leon for the domain's DNS.
-- [ ] **Social links.** Deucon Facebook and YouTube pages, and a Deucon LinkedIn company page beside Gavin's profile.
+- [x] **Social links.** Facebook and YouTube icons removed (Gavin has neither). The site shows LinkedIn (Gavin's profile), email and call. Optional later: a Deucon LinkedIn company page beside Gavin's profile.
 
 ## Previewing locally
 
