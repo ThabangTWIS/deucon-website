@@ -982,7 +982,7 @@
       <div class="section-head reveal">
         <span class="eyebrow">Contact</span>
         <h2>Let's talk about your project.</h2>
-        <p>Send a short description of what you're planning and we'll come back to you within one working day.</p>
+        <p>Send a short description of what you're planning and we'll come back to you within 48 hours.</p>
       </div>
       <div class="contact-grid">
         <div class="contact-list">
@@ -1169,7 +1169,7 @@
       await fetch(DEUCON.leadsEndpoint, { method: 'POST', mode: 'no-cors', body: data });
       form.reset();
       statusEl.className = 'form-status ok';
-      statusEl.textContent = `Thank you. Your enquiry has been sent and we will be in touch within one working day.`;
+      statusEl.textContent = `Thank you for your enquiry and we look forward to assisting you. Your enquiry has been acknowledged and we will respond within 48 hours.`;
       btn.textContent = 'Sent';
       setTimeout(() => { btn.disabled = false; btn.textContent = 'Send enquiry'; }, 6000);
     } catch (err) {
